@@ -2,7 +2,7 @@
 
 ## 1. Dependency setup
 
-- [ ] 1.1 Add `io.insert-koin:koin-bom` (current stable version) to `gradle/libs.versions.toml` as a version-catalog entry, plus `koin-core`, `koin-android`, `koin-androidx-compose`, and `koin-test` library aliases (versions resolved via the BOM, no explicit version on each alias). Verify: `./gradlew :7metros-network:dependencies` resolves `koin-core` with no version conflict.
+- [x] 1.1 Add `io.insert-koin:koin-bom` (current stable version) to `gradle/libs.versions.toml` as a version-catalog entry, plus `koin-core`, `koin-android`, `koin-androidx-compose`, and `koin-test` library aliases (versions resolved via the BOM, no explicit version on each alias). Verify: `./gradlew :7metros-network:dependencies` resolves `koin-core` with no version conflict.
 
 ## 2. `7metros-network`
 
