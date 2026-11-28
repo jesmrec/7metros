@@ -6,7 +6,7 @@
 
 ## 2. `7metros-network`
 
-- [ ] 2.1 Add the Koin BOM (platform) + `koin-core` to `7metros-network/build.gradle.kts`, add `networkModule` (binds `NetworkClient` → `single { OkHttpNetworkClient() }`) next to `NetworkClient`/`OkHttpNetworkClient`. Verify: `./gradlew :7metros-network:test :7metros-network:detekt` pass with zero findings.
+- [x] 2.1 Add the Koin BOM (platform) + `koin-core` to `7metros-network/build.gradle.kts`, add `networkModule` (binds `NetworkClient` → `single { OkHttpNetworkClient() }`) next to `NetworkClient`/`OkHttpNetworkClient`. Verify: `./gradlew :7metros-network:test :7metros-network:detekt` pass with zero findings.
 
 ## 3. `7metros-datasource`
 
