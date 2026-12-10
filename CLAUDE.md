@@ -35,7 +35,7 @@ type of information (scores, standings, etc.), not tied to a single provider.
 
 | Module | Plugin | Depends on | Responsibility |
 |---|---|---|---|
-| `7metros` | android application | all modules | Entry point (`MainActivity`), manifest, app resources, wiring everything together |
+| `7metros` | android application | all modules | Entry point (`MainActivity`), manifest, app resources, DI composition root (`App`) |
 | `7metros-presentation` | android library + compose | `domain` | Compose screens, theme, ViewModels |
 | `7metros-domain` | kotlin jvm | — | Models, use cases, repository interfaces |
 | `7metros-data` | kotlin jvm | `domain`, `datasource` | Repository implementations; picks or merges sources |
@@ -57,6 +57,15 @@ type of information (scores, standings, etc.), not tied to a single provider.
   build faster, and run their unit tests directly on the JVM. Switch a module
   to the Android library plugin only if it genuinely needs Android (e.g.
   on-device caching).
+- Dependency injection: [Koin](https://insert-koin.io/) (classic Kotlin DSL,
+  no annotation processing/KSP). Each Gradle module declares its own Koin
+  module (`networkModule`, `datasourceModule`, `domainModule`, `dataModule`,
+  `presentationModule`) as a top-level `val` beside the code it binds, listing
+  only the bindings that module owns. `7metros`'s `App : Application()` class
+  is the single composition point: it calls `startKoin` with every layer's
+  module combined, the same role the project's earlier hand-built
+  `CompositionRoot` played. A new module providing bindings follows this same
+  one-module-per-Gradle-module convention.
 
 ### Libraries
 
@@ -67,6 +76,13 @@ type of information (scores, standings, etc.), not tied to a single provider.
   Tolerant of malformed markup (expected from scraped sites, not APIs), and
   lets a scraper force a specific charset when a source's declared encoding
   can't be trusted.
+- **Dependency injection: [Koin](https://insert-koin.io/)**, via the Koin BOM
+  for coherent cross-artifact versions. `koin-core` in every `kotlin.jvm`
+  module that provides bindings; `koin-android` + `koin-androidx-compose` in
+  `7metros-presentation` and `7metros` for ViewModel/Compose integration.
+  Chosen over Dagger/Hilt for its lightweight, reflection-free DSL that needs
+  no Android APIs in the lower layers, matching this project's mix of
+  `kotlin.jvm` and Android-plugin modules.
 
 ## Testing strategy
 

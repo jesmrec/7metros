@@ -35,4 +35,4 @@
 
 ## 8. Documentation
 
-- [ ] 8.1 Update CLAUDE.md's Architecture and Libraries sections to record: Koin (classic DSL) as the project's DI framework, the one-Koin-module-per-Gradle-module convention, and that `7metros`'s `App` class is the single composition point combining every layer's module. Verify: CLAUDE.md reflects the structure now in the code, matching its own "update this file in the same PR" rule.
+- [x] 8.1 Update CLAUDE.md's Architecture and Libraries sections to record: Koin (classic DSL) as the project's DI framework, the one-Koin-module-per-Gradle-module convention, and that `7metros`'s `App` class is the single composition point combining every layer's module. Verify: CLAUDE.md reflects the structure now in the code, matching its own "update this file in the same PR" rule.
