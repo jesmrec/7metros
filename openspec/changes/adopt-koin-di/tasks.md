@@ -10,19 +10,19 @@
 
 ## 3. `7metros-datasource`
 
-- [ ] 3.1 Add the Koin BOM + `koin-core` to `7metros-datasource/build.gradle.kts`, add `datasourceModule` (binds `DataSource` → `single { AsobalDataSource(get(), AsobalCurrentJornadaResolver(get())) }`) next to `DataSource`/`AsobalDataSource`. Verify: `./gradlew :7metros-datasource:test :7metros-datasource:detekt` pass with zero findings.
+- [x] 3.1 Add the Koin BOM + `koin-core` to `7metros-datasource/build.gradle.kts`, add `datasourceModule` (binds `DataSource` → `single { AsobalDataSource(get(), AsobalCurrentJornadaResolver(get())) }`) next to `DataSource`/`AsobalDataSource`. Verify: `./gradlew :7metros-datasource:test :7metros-datasource:detekt` pass with zero findings.
 
 ## 4. `7metros-domain`
 
-- [ ] 4.1 Add the Koin BOM + `koin-core` to `7metros-domain/build.gradle.kts`, add `domainModule` (provides `GetCurrentJornadaMatchesUseCase` → `factory { GetCurrentJornadaMatchesUseCase(get()) }`) next to `GetCurrentJornadaMatchesUseCase`/`ScoresRepository`. Verify: `./gradlew :7metros-domain:test :7metros-domain:detekt` pass with zero findings.
+- [x] 4.1 Add the Koin BOM + `koin-core` to `7metros-domain/build.gradle.kts`, add `domainModule` (provides `GetCurrentJornadaMatchesUseCase` → `factory { GetCurrentJornadaMatchesUseCase(get()) }`) next to `GetCurrentJornadaMatchesUseCase`/`ScoresRepository`. Verify: `./gradlew :7metros-domain:test :7metros-domain:detekt` pass with zero findings.
 
 ## 5. `7metros-data`
 
-- [ ] 5.1 Add the Koin BOM + `koin-core` to `7metros-data/build.gradle.kts`, add `dataModule` (binds `ScoresRepository` → `single { AsobalScoresRepository(get()) }`) next to `AsobalScoresRepository`. Verify: `./gradlew :7metros-data:test :7metros-data:detekt` pass with zero findings.
+- [x] 5.1 Add the Koin BOM + `koin-core` to `7metros-data/build.gradle.kts`, add `dataModule` (binds `ScoresRepository` → `single { AsobalScoresRepository(get()) }`) next to `AsobalScoresRepository`. Verify: `./gradlew :7metros-data:test :7metros-data:detekt` pass with zero findings.
 
 ## 6. `7metros-presentation`
 
-- [ ] 6.1 Add the Koin BOM + `koin-androidx-compose` to `7metros-presentation/build.gradle.kts`, add `presentationModule` (provides `ScoresViewModel` → `viewModel { ScoresViewModel(get()) }`) next to `ScoresViewModel`. Verify: `./gradlew :7metros-presentation:detekt` passes with zero findings and `./gradlew :7metros-presentation:connectedAndroidTest` (or `:testDebugUnitTest` if no device test exists yet) still passes unchanged.
+- [x] 6.1 Add the Koin BOM + `koin-androidx-compose` to `7metros-presentation/build.gradle.kts`, add `presentationModule` (provides `ScoresViewModel` → `viewModel { ScoresViewModel(get()) }`) next to `ScoresViewModel`. Verify: `./gradlew :7metros-presentation:detekt` passes with zero findings and `./gradlew :7metros-presentation:connectedAndroidTest` (or `:testDebugUnitTest` if no device test exists yet) still passes unchanged.
 
 ## 7. `7metros` app module
 
