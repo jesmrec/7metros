@@ -53,11 +53,48 @@ class AsobalResultsParserTest {
 
         assertEquals(EXPECTED_MATCHES_PER_JORNADA, matches.size)
         val firstMatch = matches[0]
-        assertEquals("Fraikin BM. Granollers", firstMatch.homeTeam)
-        assertEquals("Barça", firstMatch.awayTeam)
+        assertEquals("Fraikin BM. Granollers", firstMatch.homeTeam.fullName)
+        assertEquals("Barça", firstMatch.awayTeam.fullName)
         assertEquals(AsobalScore(home = 25, away = 36), firstMatch.score)
         assertEquals(AsobalMatchStatus.FINISHED, firstMatch.status)
         assertNull(firstMatch.kickoff)
+    }
+
+    @Test
+    fun `parseAsobalMatches resolves each team's medium name from its club code`() {
+        val matches = parseAsobalMatches(loadFixture(FINISHED_FIXTURE_PATH))
+
+        val firstMatch = matches[0]
+        assertEquals("Granollers", firstMatch.homeTeam.mediumName)
+        assertEquals("Barça", firstMatch.awayTeam.mediumName)
+    }
+
+    @Test
+    fun `parseAsobalMatches falls back to the full name when a club code has no curated medium name`() {
+        val html = """
+            <html><body>
+              <div class="clubs text-center">
+                <a href="/equipos/ZZZ/"><img title="1 - Unknown Team Club"></a>
+                <a href="/equipos/BAR/"><img title="2 - Barça"></a>
+              </div>
+              <div class="info-results">
+                <ul>
+                  <li>
+                    <div class="goals-result">
+                      <a href="equipos/ZZZ/">ZZZ</a>
+                      <span class="goals"><b>10</b> - <b>20</b></span>
+                      <a href="equipos/BAR/">BAR</a>
+                    </div>
+                    <span class="enlaces">Partido finalizado</span>
+                  </li>
+                </ul>
+              </div>
+            </body></html>
+        """.trimIndent()
+
+        val match = parseAsobalMatches(Jsoup.parse(html, "https://www.asobal.es/")).single()
+
+        assertEquals("Unknown Team Club", match.homeTeam.mediumName)
     }
 
     @Test
@@ -66,8 +103,8 @@ class AsobalResultsParserTest {
 
         assertEquals(EXPECTED_MATCHES_PER_JORNADA, matches.size)
         val firstMatch = matches[0]
-        assertEquals("Barça", firstMatch.homeTeam)
-        assertEquals("Cajasol Sevilla Bm. Proin", firstMatch.awayTeam)
+        assertEquals("Barça", firstMatch.homeTeam.fullName)
+        assertEquals("Cajasol Sevilla Bm. Proin", firstMatch.awayTeam.fullName)
         assertNull(firstMatch.score)
         assertEquals(AsobalMatchStatus.NOT_YET_PLAYED, firstMatch.status)
         assertEquals(LocalDateTime.parse("2026-11-13T20:00"), firstMatch.kickoff)
@@ -132,8 +169,8 @@ class AsobalResultsParserTest {
     fun `parseAsobalMatches decodes an accented team name correctly`() {
         val matches = parseAsobalMatches(loadFixture(FINISHED_FIXTURE_PATH))
 
-        val matchWithAccentedTeam = matches.single { it.awayTeam == "Dicorpebal Logroño La Rioja" }
+        val matchWithAccentedTeam = matches.single { it.awayTeam.fullName == "Dicorpebal Logroño La Rioja" }
 
-        assertEquals("BM Caserío Ciudad Real", matchWithAccentedTeam.homeTeam)
+        assertEquals("BM Caserío Ciudad Real", matchWithAccentedTeam.homeTeam.fullName)
     }
 }

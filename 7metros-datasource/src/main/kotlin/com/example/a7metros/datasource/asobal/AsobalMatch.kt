@@ -3,13 +3,15 @@ package com.example.a7metros.datasource.asobal
 import java.time.LocalDateTime
 
 data class AsobalMatch(
-    val homeTeam: String,
-    val awayTeam: String,
+    val homeTeam: AsobalTeam,
+    val awayTeam: AsobalTeam,
     val score: AsobalScore?,
     val status: AsobalMatchStatus,
     val minute: Int? = null,
     val kickoff: LocalDateTime? = null,
 )
+
+data class AsobalTeam(val fullName: String, val mediumName: String)
 
 data class AsobalScore(val home: Int, val away: Int)
 

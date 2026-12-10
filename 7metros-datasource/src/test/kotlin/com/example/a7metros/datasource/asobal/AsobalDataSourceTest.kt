@@ -128,23 +128,31 @@ private val CALENDARIO_WITH_PENDING_MATCH_HTML = """
     </body></html>
 """.trimIndent()
 
+private val GRANOLLERS = AsobalTeam(fullName = "Fraikin BM. Granollers", mediumName = "Granollers")
+private val BARCA = AsobalTeam(fullName = "Barça", mediumName = "Barça")
+private val ADEMAR = AsobalTeam(fullName = "BM. Ademar León", mediumName = "Ademar")
+
+// "CAI" has no curated entry in ASOBAL_MEDIUM_NAMES, so its medium name falls back to
+// its full name - see AsobalResultsParser's mediumName().
+private val CIUDAD_REAL = AsobalTeam(fullName = "BM. Caserío Ciudad Real", mediumName = "BM. Caserío Ciudad Real")
+
 private val EXPECTED_MATCH = AsobalMatch(
-    homeTeam = "Fraikin BM. Granollers",
-    awayTeam = "Barça",
+    homeTeam = GRANOLLERS,
+    awayTeam = BARCA,
     score = AsobalScore(home = 25, away = 36),
     status = AsobalMatchStatus.FINISHED,
 )
 
 private val EXPECTED_CALENDARIO_MATCH = AsobalMatch(
-    homeTeam = "Fraikin BM. Granollers",
-    awayTeam = "Barça",
+    homeTeam = GRANOLLERS,
+    awayTeam = BARCA,
     score = null,
     status = AsobalMatchStatus.NOT_YET_PLAYED,
 )
 
 private val EXPECTED_PENDING_MATCH = AsobalMatch(
-    homeTeam = "BM. Ademar León",
-    awayTeam = "BM. Caserío Ciudad Real",
+    homeTeam = ADEMAR,
+    awayTeam = CIUDAD_REAL,
     score = null,
     status = AsobalMatchStatus.NOT_YET_PLAYED,
 )

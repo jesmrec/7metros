@@ -3,13 +3,15 @@ package com.example.a7metros.domain
 import java.time.LocalDateTime
 
 data class Match(
-    val homeTeam: String,
-    val awayTeam: String,
+    val homeTeam: Team,
+    val awayTeam: Team,
     val score: Score?,
     val status: MatchStatus,
     val minute: Int? = null,
     val kickoff: LocalDateTime? = null,
 )
+
+data class Team(val fullName: String, val mediumName: String)
 
 data class Score(val home: Int, val away: Int)
 

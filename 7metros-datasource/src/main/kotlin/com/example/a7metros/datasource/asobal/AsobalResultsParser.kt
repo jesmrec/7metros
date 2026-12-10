@@ -43,26 +43,30 @@ internal fun parseAsobalMatches(document: Document): List<AsobalMatch> {
 // Match entries only show a team's short code (e.g. "GRA"); the page separately
 // carries a club menu mapping that same code to the full, accented team name
 // (e.g. "Fraikin BM. Granollers") - resolve through it rather than showing codes.
-private fun parseClubNames(document: Document): Map<String, String> =
+private fun parseClubNames(document: Document): Map<String, AsobalTeam> =
     document.select(CLUB_LINK_SELECTOR).mapNotNull { link ->
         val code = clubCode(link) ?: return@mapNotNull null
         val fullName = link.selectFirst("img")?.attr("title")
             ?.replaceFirst(CLUB_TITLE_NUMBER_PREFIX_REGEX, "")
             ?.trim()
             .orEmpty()
-        if (fullName.isEmpty()) null else code to fullName
+        if (fullName.isEmpty()) null else code to AsobalTeam(fullName, mediumName(code, fullName))
     }.toMap()
+
+// Falls back to the full name when a code has no curated entry yet (e.g. a team newly
+// promoted into the league) rather than failing the whole parse over a missing one.
+private fun mediumName(code: String, fullName: String): String = ASOBAL_MEDIUM_NAMES[code] ?: fullName
 
 private fun clubCode(link: Element): String? = CLUB_CODE_REGEX.find(link.attr("href"))?.groupValues?.get(1)
 
-private fun parseMatch(matchElement: Element, clubNames: Map<String, String>): AsobalMatch {
+private fun parseMatch(matchElement: Element, clubNames: Map<String, AsobalTeam>): AsobalMatch {
     val teamLinks = matchElement.select(TEAM_LINK_SELECTOR)
     val statusText = matchElement.selectFirst(STATUS_SELECTOR)?.text()
         ?: error("Could not find a status element for this match")
     val status = parseStatus(statusText)
     return AsobalMatch(
-        homeTeam = teamName(teamLinks[0], clubNames),
-        awayTeam = teamName(teamLinks[1], clubNames),
+        homeTeam = team(teamLinks[0], clubNames),
+        awayTeam = team(teamLinks[1], clubNames),
         score = parseScore(matchElement, status),
         status = status,
         minute = parseMinute(statusText),
@@ -70,7 +74,7 @@ private fun parseMatch(matchElement: Element, clubNames: Map<String, String>): A
     )
 }
 
-private fun teamName(teamLink: Element, clubNames: Map<String, String>): String {
+private fun team(teamLink: Element, clubNames: Map<String, AsobalTeam>): AsobalTeam {
     val code = clubCode(teamLink) ?: error("Could not extract a team code from href: ${teamLink.attr("href")}")
     return clubNames[code] ?: error("No club name found for team code $code")
 }

@@ -177,7 +177,7 @@ private fun MatchRow(match: Match) {
         else -> "${match.status}"
     }
     Text(
-        text = "${match.homeTeam} $scoreText ${match.awayTeam} ($statusText)",
+        text = "${match.homeTeam.mediumName} $scoreText ${match.awayTeam.mediumName} ($statusText)",
         modifier = Modifier.padding(vertical = 4.dp),
     )
 }
