@@ -14,6 +14,9 @@ kotlin {
 }
 
 dependencies {
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.core)
+
     implementation(project(":7metros-domain"))
     implementation(project(":7metros-datasource"))
 

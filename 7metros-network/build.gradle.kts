@@ -14,6 +14,9 @@ kotlin {
 }
 
 dependencies {
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.core)
+
     implementation(libs.okhttp)
     implementation(libs.kotlinx.coroutines.core)
 
