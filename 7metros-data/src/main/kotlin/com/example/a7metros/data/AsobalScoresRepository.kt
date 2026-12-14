@@ -32,7 +32,7 @@ private fun AsobalMatch.toDomain(): Match = Match(
     kickoff = kickoff,
 )
 
-private fun AsobalTeam.toDomain(): Team = Team(fullName = fullName, mediumName = mediumName)
+private fun AsobalTeam.toDomain(): Team = Team(fullName = fullName, mediumName = mediumName, logoUrl = logoUrl)
 
 private fun AsobalMatchStatus.toDomain(): MatchStatus = when (this) {
     AsobalMatchStatus.NOT_YET_PLAYED -> MatchStatus.NOT_YET_PLAYED
