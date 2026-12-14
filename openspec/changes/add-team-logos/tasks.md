@@ -19,8 +19,9 @@
 
 ## 4. Presentation: Coil setup and crest rendering
 
-- [ ] 4.1 Configure Coil's singleton `ImageLoader` in `App.onCreate()` (implementing `SingletonImageLoader.Factory` or calling its setter) with `SvgDecoder.Factory()` added to the component registry, verified by a unit test in `7metros`'s test source set that the configured `ImageLoader`'s components include the SVG decoder.
-- [ ] 4.2 Update `MatchRow` (`7metros-presentation/.../MainScreen.kt`) to render each team's crest via `AsyncImage(model = team.logoUrl, ...)` next to its medium name when `logoUrl` is non-null, with no image slot reserved when it's `null`. Verify manually by running the app and confirming crests render next to team names in the resultados view.
+- [x] 4.1 Configure Coil's singleton `ImageLoader` in `App.onCreate()` (implementing `SingletonImageLoader.Factory` or calling its setter) with `SvgDecoder.Factory()` added to the component registry, verified by a unit test in `7metros`'s test source set that the configured `ImageLoader`'s components include the SVG decoder. Also requires `coil-network-okhttp` (and `OkHttpNetworkFetcherFactory()` in the same registry) — Coil 3 has no network-fetching capability in its core artifact at all, unlike Coil 2; without it every remote crest URL fails silently at fetch time, never reaching the SVG decoder (see design.md's Decisions/Risks). Found only by running the app with Coil's debug logger temporarily enabled, not by code review or unit tests.
+- [x] 4.2 Update `MatchRow` (`7metros-presentation/.../MainScreen.kt`) to render each team's crest via `AsyncImage(model = team.logoUrl, ...)` next to its medium name when `logoUrl` is non-null, with no image slot reserved when it's `null`. Verified manually by running the app on a real connected device: crests render next to team names in the resultados view for the live current jornada.
+- [x] 4.3 Shorten the `FINISHED` status label to `F` in `MatchRow`'s status text (`MatchStatus.shortLabel()`) — the full word "(FINISHED)" left no room for the away-team crest on a typical phone width. Other statuses are unaffected. Verified manually on a real device: all crests visible alongside "(F)" with room to spare.
 
 ## 5. Documentation
 
