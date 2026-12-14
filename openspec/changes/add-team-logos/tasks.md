@@ -6,10 +6,10 @@
 
 ## 2. Datasource: crest URL extraction (unit tests)
 
-- [ ] 2.1 Add `logoUrl: String?` to `AsobalTeam` (`7metros-datasource/.../asobal/AsobalMatch.kt`).
-- [ ] 2.2 In `AsobalResultsParser.parseClubNames`, read `img.absUrl("src")` off the same `<img>` element already used for `title`/full name, passing it into the built `AsobalTeam`; treat a blank result as `null` rather than an empty string.
-- [ ] 2.3 Update `AsobalResultsParserTest`'s fixture HTML to include a `<base href="...">` tag and a relative `src` on the club-menu `<img>`, and assert the parsed `AsobalTeam.logoUrl` resolves to the expected absolute URL for at least one club.
-- [ ] 2.4 Add a parser test case for a club-menu entry whose `<img>` has no `src` attribute, asserting `logoUrl` is `null` and the team's `fullName`/`mediumName` are still parsed normally (verifies `AsobalDataSourceTest`/`AsobalResultsParserTest` pass with `./gradlew :7metros-datasource:test`).
+- [x] 2.1 Add `logoUrl: String?` to `AsobalTeam` (`7metros-datasource/.../asobal/AsobalMatch.kt`).
+- [x] 2.2 In `AsobalResultsParser.parseClubNames`, read `img.absUrl("src")` off the same `<img>` element already used for `title`/full name, passing it into the built `AsobalTeam`; treat a blank result as `null` rather than an empty string.
+- [x] 2.3 Update `AsobalResultsParserTest`'s fixture HTML to include a `<base href="...">` tag and a relative `src` on the club-menu `<img>`, and assert the parsed `AsobalTeam.logoUrl` resolves to the expected absolute URL for at least one club.
+- [x] 2.4 Add a parser test case for a club-menu entry whose `<img>` has no `src` attribute, asserting `logoUrl` is `null` and the team's `fullName`/`mediumName` are still parsed normally (verifies `AsobalDataSourceTest`/`AsobalResultsParserTest` pass with `./gradlew :7metros-datasource:test`).
 
 ## 3. Domain and data mapping (unit tests)
 
