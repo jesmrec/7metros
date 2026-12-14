@@ -2,7 +2,7 @@
 
 ## 1. Dependencies
 
-- [x] 1.1 Add `coil3-bom`, `coil3-compose`, and `coil3-svg` entries to `gradle/libs.versions.toml`, declared in `7metros-presentation`'s `build.gradle.kts`, and verify `./gradlew :7metros-presentation:dependencies` resolves them with no conflicts.
+- [x] 1.1 Add `coil3-bom`, `coil3-compose`, and `coil3-svg` entries to `gradle/libs.versions.toml`, declared in `7metros-presentation`'s `build.gradle.kts`, and verify `./gradlew :7metros-presentation:dependencies` resolves them with no conflicts. Pinned to `3.4.0`, not the latest `3.7.0` — `3.5.0`+ requires a Kotlin stdlib newer than this project's `2.2.10` can compile against (see design.md's Decisions/Risks); verified via `./gradlew check`, not just dependency resolution.
 
 ## 2. Datasource: crest URL extraction (unit tests)
 
@@ -13,9 +13,9 @@
 
 ## 3. Domain and data mapping (unit tests)
 
-- [ ] 3.1 Add `logoUrl: String?` to the domain `Team` (`7metros-domain/.../Match.kt`).
-- [ ] 3.2 Update `AsobalScoresRepository`'s `AsobalTeam.toDomain()` mapping to carry `logoUrl` through unchanged.
-- [ ] 3.3 Update `AsobalScoresRepositoryTest`'s fixtures and expectations to include `logoUrl` (both a present and a `null` case) and verify `./gradlew :7metros-data:test` passes.
+- [x] 3.1 Add `logoUrl: String?` to the domain `Team` (`7metros-domain/.../Match.kt`).
+- [x] 3.2 Update `AsobalScoresRepository`'s `AsobalTeam.toDomain()` mapping to carry `logoUrl` through unchanged.
+- [x] 3.3 Update `AsobalScoresRepositoryTest`'s fixtures and expectations to include `logoUrl` (both a present and a `null` case) and verify `./gradlew :7metros-data:test` passes.
 
 ## 4. Presentation: Coil setup and crest rendering
 
