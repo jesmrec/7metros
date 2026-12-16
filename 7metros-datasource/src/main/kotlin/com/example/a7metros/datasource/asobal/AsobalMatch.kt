@@ -11,7 +11,7 @@ data class AsobalMatch(
     val kickoff: LocalDateTime? = null,
 )
 
-data class AsobalTeam(val fullName: String, val mediumName: String)
+data class AsobalTeam(val fullName: String, val mediumName: String, val logoUrl: String? = null)
 
 data class AsobalScore(val home: Int, val away: Int)
 

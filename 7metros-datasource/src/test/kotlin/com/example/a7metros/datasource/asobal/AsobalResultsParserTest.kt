@@ -70,6 +70,25 @@ class AsobalResultsParserTest {
     }
 
     @Test
+    fun `parseAsobalMatches resolves each team's crest URL from the club menu's image`() {
+        val matches = parseAsobalMatches(loadFixture(FINISHED_FIXTURE_PATH))
+
+        val firstMatch = matches[0]
+        assertEquals("https://asobal.es/imagenes/jornada/club7.svg", firstMatch.homeTeam.logoUrl)
+        assertEquals("https://asobal.es/imagenes/jornada/club1.svg", firstMatch.awayTeam.logoUrl)
+    }
+
+    @Test
+    fun `parseAsobalMatches leaves logoUrl null when the club menu's image has no src attribute`() {
+        val matches = parseAsobalMatches(Jsoup.parse(LIVE_MATCH_HTML, "https://www.asobal.es/"))
+
+        val match = matches.single()
+        assertNull(match.homeTeam.logoUrl)
+        assertEquals("Fraikin BM. Granollers", match.homeTeam.fullName)
+        assertEquals("Granollers", match.homeTeam.mediumName)
+    }
+
+    @Test
     fun `parseAsobalMatches falls back to the full name when a club code has no curated medium name`() {
         val html = """
             <html><body>

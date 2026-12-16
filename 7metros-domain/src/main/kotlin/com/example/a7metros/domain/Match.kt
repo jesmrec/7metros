@@ -11,7 +11,7 @@ data class Match(
     val kickoff: LocalDateTime? = null,
 )
 
-data class Team(val fullName: String, val mediumName: String)
+data class Team(val fullName: String, val mediumName: String, val logoUrl: String? = null)
 
 data class Score(val home: Int, val away: Int)
 

@@ -52,7 +52,7 @@ The system SHALL show the current jornada's matches on screen when the app is op
 
 #### Scenario: Matches are available
 - **WHEN** the app opens and current-jornada matches were fetched successfully
-- **THEN** the jornada number is shown alongside each match's team names, score (if any), status, scheduled kickoff (for not-yet-played matches), and elapsed minute (for in-progress matches that report one)
+- **THEN** the jornada number is shown alongside each match's team names (each shown with its crest image when that team's info includes one), score (if any), status, scheduled kickoff (for not-yet-played matches), and elapsed minute (for in-progress matches that report one)
 
 #### Scenario: No matches are available
 - **WHEN** the app opens and the current jornada has no matches to show

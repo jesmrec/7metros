@@ -2,11 +2,13 @@ package com.example.a7metros.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -41,9 +43,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import com.example.a7metros.domain.Match
+import com.example.a7metros.domain.MatchStatus
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import java.time.format.DateTimeFormatter
@@ -168,18 +173,47 @@ private fun JornadaHeader(jornada: Int, onPreviousJornada: () -> Unit, onNextJor
 
 private val KICKOFF_FORMAT = DateTimeFormatter.ofPattern("EEE dd/MM HH:mm", Locale.forLanguageTag("es-ES"))
 
+// "FINISHED" left no room for the crest next to it in the match row - "F" fits instead.
+private fun MatchStatus.shortLabel(): String = if (this == MatchStatus.FINISHED) "F" else name
+
 @Composable
 private fun MatchRow(match: Match) {
     val scoreText = match.score?.let { "${it.home} - ${it.away}" } ?: "- : -"
+    val statusLabel = match.status.shortLabel()
     val statusText = when {
-        match.minute != null -> "${match.status} (${match.minute}')"
-        match.kickoff != null -> "${match.status} (${KICKOFF_FORMAT.format(match.kickoff)})"
-        else -> "${match.status}"
+        match.minute != null -> "$statusLabel (${match.minute}')"
+        match.kickoff != null -> "$statusLabel (${KICKOFF_FORMAT.format(match.kickoff)})"
+        else -> statusLabel
     }
-    Text(
-        text = "${match.homeTeam.mediumName} $scoreText ${match.awayTeam.mediumName} ($statusText)",
-        modifier = Modifier.padding(vertical = 4.dp),
-    )
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TeamCrest(match.homeTeam.logoUrl)
+            Text(text = "${match.homeTeam.mediumName} $scoreText ${match.awayTeam.mediumName} ($statusText)")
+        }
+        TeamCrest(
+            logoUrl = match.awayTeam.logoUrl,
+            modifier = Modifier.align(Alignment.TopEnd),
+        )
+    }
+}
+
+// No reserved space or placeholder when a team has no crest - the row renders using only
+// its medium name, same as before this feature existed.
+@Composable
+private fun TeamCrest(logoUrl: String?, modifier: Modifier = Modifier) {
+    if (logoUrl != null) {
+        AsyncImage(
+            model = logoUrl,
+            contentDescription = null,
+            modifier = modifier
+                .padding(horizontal = 4.dp)
+                .size(24.dp),
+        )
+    }
 }
 
 @Composable

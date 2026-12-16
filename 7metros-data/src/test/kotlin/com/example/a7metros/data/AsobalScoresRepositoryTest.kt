@@ -19,6 +19,64 @@ import java.time.LocalDateTime
 
 private const val JORNADA = 5
 private val KICKOFF = LocalDateTime.parse("2026-11-15T12:00")
+private const val GRANOLLERS_LOGO = "https://asobal.es/imagenes/jornada/club7.svg"
+
+private fun asobalMatchesFixture() = listOf(
+    AsobalMatch(
+        homeTeam = AsobalTeam(
+            fullName = "Fraikin BM. Granollers",
+            mediumName = "Granollers",
+            logoUrl = GRANOLLERS_LOGO,
+        ),
+        awayTeam = AsobalTeam(fullName = "Barça", mediumName = "Barça", logoUrl = null),
+        score = AsobalScore(home = 25, away = 36),
+        status = AsobalMatchStatus.FINISHED,
+    ),
+    AsobalMatch(
+        homeTeam = AsobalTeam(fullName = "BM Caserío Ciudad Real", mediumName = "Ciudad Real"),
+        awayTeam = AsobalTeam(fullName = "Bathco BM. Torrelavega", mediumName = "Torrelavega"),
+        score = AsobalScore(home = 10, away = 8),
+        status = AsobalMatchStatus.SECOND_HALF,
+        minute = 52,
+    ),
+    AsobalMatch(
+        homeTeam = AsobalTeam(fullName = "Dicorpebal Logroño La Rioja", mediumName = "Logroño"),
+        awayTeam = AsobalTeam(fullName = "IRUDEK Bidasoa Irun", mediumName = "Bidasoa"),
+        score = null,
+        status = AsobalMatchStatus.NOT_YET_PLAYED,
+        kickoff = KICKOFF,
+    ),
+)
+
+private fun expectedDomainMatches() = JornadaMatches(
+    jornada = JORNADA,
+    matches = listOf(
+        Match(
+            homeTeam = Team(
+                fullName = "Fraikin BM. Granollers",
+                mediumName = "Granollers",
+                logoUrl = GRANOLLERS_LOGO,
+            ),
+            awayTeam = Team(fullName = "Barça", mediumName = "Barça", logoUrl = null),
+            score = Score(home = 25, away = 36),
+            status = MatchStatus.FINISHED,
+        ),
+        Match(
+            homeTeam = Team(fullName = "BM Caserío Ciudad Real", mediumName = "Ciudad Real"),
+            awayTeam = Team(fullName = "Bathco BM. Torrelavega", mediumName = "Torrelavega"),
+            score = Score(home = 10, away = 8),
+            status = MatchStatus.SECOND_HALF,
+            minute = 52,
+        ),
+        Match(
+            homeTeam = Team(fullName = "Dicorpebal Logroño La Rioja", mediumName = "Logroño"),
+            awayTeam = Team(fullName = "IRUDEK Bidasoa Irun", mediumName = "Bidasoa"),
+            score = null,
+            status = MatchStatus.NOT_YET_PLAYED,
+            kickoff = KICKOFF,
+        ),
+    ),
+)
 
 private class RecordingFakeDataSource(
     private val result: Result<AsobalJornadaMatches>,
@@ -36,62 +94,13 @@ class AsobalScoresRepositoryTest {
 
     @Test
     fun `getCurrentJornadaMatches maps match states, minute and kickoff to the domain model`() = runTest {
-        val asobalMatches = listOf(
-            AsobalMatch(
-                homeTeam = AsobalTeam(fullName = "Fraikin BM. Granollers", mediumName = "Granollers"),
-                awayTeam = AsobalTeam(fullName = "Barça", mediumName = "Barça"),
-                score = AsobalScore(home = 25, away = 36),
-                status = AsobalMatchStatus.FINISHED,
-            ),
-            AsobalMatch(
-                homeTeam = AsobalTeam(fullName = "BM Caserío Ciudad Real", mediumName = "Ciudad Real"),
-                awayTeam = AsobalTeam(fullName = "Bathco BM. Torrelavega", mediumName = "Torrelavega"),
-                score = AsobalScore(home = 10, away = 8),
-                status = AsobalMatchStatus.SECOND_HALF,
-                minute = 52,
-            ),
-            AsobalMatch(
-                homeTeam = AsobalTeam(fullName = "Dicorpebal Logroño La Rioja", mediumName = "Logroño"),
-                awayTeam = AsobalTeam(fullName = "IRUDEK Bidasoa Irun", mediumName = "Bidasoa"),
-                score = null,
-                status = AsobalMatchStatus.NOT_YET_PLAYED,
-                kickoff = KICKOFF,
-            ),
-        )
         val repository = AsobalScoresRepository(
-            RecordingFakeDataSource(Result.success(AsobalJornadaMatches(JORNADA, asobalMatches))),
+            RecordingFakeDataSource(Result.success(AsobalJornadaMatches(JORNADA, asobalMatchesFixture()))),
         )
 
         val result = repository.getCurrentJornadaMatches()
 
-        assertEquals(
-            JornadaMatches(
-                jornada = JORNADA,
-                matches = listOf(
-                    Match(
-                        homeTeam = Team(fullName = "Fraikin BM. Granollers", mediumName = "Granollers"),
-                        awayTeam = Team(fullName = "Barça", mediumName = "Barça"),
-                        score = Score(home = 25, away = 36),
-                        status = MatchStatus.FINISHED,
-                    ),
-                    Match(
-                        homeTeam = Team(fullName = "BM Caserío Ciudad Real", mediumName = "Ciudad Real"),
-                        awayTeam = Team(fullName = "Bathco BM. Torrelavega", mediumName = "Torrelavega"),
-                        score = Score(home = 10, away = 8),
-                        status = MatchStatus.SECOND_HALF,
-                        minute = 52,
-                    ),
-                    Match(
-                        homeTeam = Team(fullName = "Dicorpebal Logroño La Rioja", mediumName = "Logroño"),
-                        awayTeam = Team(fullName = "IRUDEK Bidasoa Irun", mediumName = "Bidasoa"),
-                        score = null,
-                        status = MatchStatus.NOT_YET_PLAYED,
-                        kickoff = KICKOFF,
-                    ),
-                ),
-            ),
-            result.getOrThrow(),
-        )
+        assertEquals(expectedDomainMatches(), result.getOrThrow())
     }
 
     @Test

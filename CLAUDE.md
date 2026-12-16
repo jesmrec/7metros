@@ -83,6 +83,17 @@ type of information (scores, standings, etc.), not tied to a single provider.
   Chosen over Dagger/Hilt for its lightweight, reflection-free DSL that needs
   no Android APIs in the lower layers, matching this project's mix of
   `kotlin.jvm` and Android-plugin modules.
+- **Image loading: [Coil](https://coil-kt.github.io/coil/) 3, with
+  `coil-svg`'s `SvgDecoder`**, in `7metros-presentation` (Compose's
+  `AsyncImage`) and `7metros` (the singleton `ImageLoader`, configured in
+  `App.onCreate()` with `SvgDecoder.Factory()` registered). Used to render
+  each Asobal team's SVG crest without hand-writing an SVG-to-`Path`
+  renderer. `coil-network-okhttp` is also required alongside `coil` and
+  `coil-svg` — Coil 3's core artifact has no network-fetching capability of
+  its own, unlike Coil 2. Pinned to `3.4.0`, not the latest `3.7.0` —
+  `3.5.0`+ pulls in a Kotlin Multiplatform Compose dependency that needs a
+  newer `kotlin-stdlib` than this project's Kotlin `2.2.10` compiler can
+  read.
 
 ## Testing strategy
 

@@ -46,11 +46,20 @@ internal fun parseAsobalMatches(document: Document): List<AsobalMatch> {
 private fun parseClubNames(document: Document): Map<String, AsobalTeam> =
     document.select(CLUB_LINK_SELECTOR).mapNotNull { link ->
         val code = clubCode(link) ?: return@mapNotNull null
-        val fullName = link.selectFirst("img")?.attr("title")
+        val img = link.selectFirst("img")
+        val fullName = img?.attr("title")
             ?.replaceFirst(CLUB_TITLE_NUMBER_PREFIX_REGEX, "")
             ?.trim()
             .orEmpty()
-        if (fullName.isEmpty()) null else code to AsobalTeam(fullName, mediumName(code, fullName))
+        // A blank absUrl (e.g. a future markup change drops the img's src attribute
+        // entirely) degrades to no crest for this team rather than failing the whole
+        // parse - see the team-logos spec's "usable without a crest" requirement.
+        val logoUrl = img?.absUrl("src")?.takeIf { it.isNotBlank() }
+        if (fullName.isEmpty()) {
+            null
+        } else {
+            code to AsobalTeam(fullName, mediumName(code, fullName), logoUrl)
+        }
     }.toMap()
 
 // Falls back to the full name when a code has no curated entry yet (e.g. a team newly
