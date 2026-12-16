@@ -25,7 +25,7 @@
 
 ## 5. Documentation
 
-- [ ] 5.1 Update `CLAUDE.md` to record the new Coil/coil-svg dependency in `7metros-presentation`'s Libraries section, following the existing per-library documentation style (what it is, why chosen, alternative considered).
+- [x] 5.1 Update `CLAUDE.md` to record the new Coil/coil-svg dependency in `7metros-presentation`'s Libraries section, following the existing per-library documentation style (what it is, why chosen, alternative considered).
 
 ## Workflow follow-up
 
