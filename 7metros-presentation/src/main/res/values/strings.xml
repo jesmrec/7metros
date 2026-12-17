@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_bar_title">7metros</string>
+    <string name="drawer_title">7metros</string>
+
+    <string name="tab_resultados">Resultados</string>
+    <string name="tab_clasificacion">Clasificación</string>
+
+    <string name="content_description_open_drawer">Abrir menú</string>
+    <string name="content_description_previous_jornada">Jornada anterior</string>
+    <string name="content_description_next_jornada">Jornada siguiente</string>
+
+    <string name="jornada_header">Jornada %1$d</string>
+
+    <string name="loading_matches">Cargando resultados…</string>
+    <string name="empty_matches">No hay partidos disponibles</string>
+    <string name="error_loading_matches">No se han podido cargar los resultados</string>
+
+    <string name="match_info_today">Hoy</string>
+    <string name="match_info_half_time">Descanso</string>
+    <string name="match_info_penalties">Penaltis</string>
+    <string name="match_info_extra_time_marker">ET</string>
+</resources>

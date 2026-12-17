@@ -7,9 +7,9 @@
 
 ## 2. Translatable string resources
 
-- [ ] 2.1 Create `7metros-presentation/src/main/res/values/strings.xml` and give every current literal in `MainScreen.kt` (app bar title, drawer title, both bottom-nav tab labels, all content descriptions, the "Jornada N" header text, loading/empty/error text) a resource entry, with default text matching today's literal exactly; verify the file is valid resource XML (`./gradlew :7metros-presentation:assembleDebug`).
-- [ ] 2.2 Replace those literals in `MainScreen.kt` with `stringResource(R.string.<name>)` (or `stringResource` passed into `contentDescription`/`Text` as appropriate) - leaving the `DateTimeFormatter` pattern string and other non-screen-text code untouched; verify `./gradlew :7metros-presentation:compileDebugKotlin` succeeds and a manual run of the app shows identical text to before this task.
-- [ ] 2.3 Add the new match-info label resources to `strings.xml`: `match_info_today` ("Hoy"), `match_info_half_time` ("Descanso"), `match_info_penalties` ("Penaltis"), `match_info_extra_time_marker` ("ET"); verify they parse correctly (`./gradlew :7metros-presentation:assembleDebug`) - they're wired up in task 4.2.
+- [x] 2.1 Create `7metros-presentation/src/main/res/values/strings.xml` and give every current literal in `MainScreen.kt` (app bar title, drawer title, both bottom-nav tab labels, all content descriptions, the "Jornada N" header text, loading/empty/error text) a resource entry, with default text matching today's literal exactly; verify the file is valid resource XML (`./gradlew :7metros-presentation:assembleDebug`).
+- [x] 2.2 Replace those literals in `MainScreen.kt` with `stringResource(R.string.<name>)` (or `stringResource` passed into `contentDescription`/`Text` as appropriate) - leaving the `DateTimeFormatter` pattern string and other non-screen-text code untouched; verify `./gradlew :7metros-presentation:compileDebugKotlin` succeeds and a manual run of the app shows identical text to before this task.
+- [x] 2.3 Add the new match-info label resources to `strings.xml`: `match_info_today` ("Hoy"), `match_info_half_time` ("Descanso"), `match_info_penalties` ("Penaltis"), `match_info_extra_time_marker` ("ET"); verify they parse correctly (`./gradlew :7metros-presentation:assembleDebug`) - they're wired up in task 4.2.
 
 ## 3. Match-row text styles
 

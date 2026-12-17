@@ -45,6 +45,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.example.a7metros.domain.Match
@@ -54,9 +55,9 @@ import kotlinx.coroutines.launch
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-private enum class BottomBarTab(val label: String) {
-    Resultados("Resultados"),
-    Clasificacion("Clasificación"),
+private enum class BottomBarTab(val labelRes: Int) {
+    Resultados(R.string.tab_resultados),
+    Clasificacion(R.string.tab_clasificacion),
 }
 
 @Composable
@@ -127,7 +128,7 @@ private fun ScoresContent(
 ) {
     when (uiState) {
         is ScoresUiState.Loading -> Text(
-            text = "Cargando resultados…",
+            text = stringResource(R.string.loading_matches),
             modifier = Modifier.padding(16.dp),
         )
         is ScoresUiState.Matches -> Column(
@@ -141,10 +142,10 @@ private fun ScoresContent(
         }
         is ScoresUiState.Empty -> Column(modifier = Modifier.padding(16.dp)) {
             JornadaHeader(uiState.jornada, onPreviousJornada, onNextJornada)
-            Text(text = "No hay partidos disponibles")
+            Text(text = stringResource(R.string.empty_matches))
         }
         is ScoresUiState.Failure -> Text(
-            text = "No se han podido cargar los resultados",
+            text = stringResource(R.string.error_loading_matches),
             modifier = Modifier.padding(16.dp),
         )
     }
@@ -159,14 +160,20 @@ private fun JornadaHeader(jornada: Int, onPreviousJornada: () -> Unit, onNextJor
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         IconButton(onClick = onPreviousJornada) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Jornada anterior")
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(R.string.content_description_previous_jornada),
+            )
         }
         Text(
-            text = "Jornada $jornada",
+            text = stringResource(R.string.jornada_header, jornada),
             style = MaterialTheme.typography.titleMedium,
         )
         IconButton(onClick = onNextJornada) {
-            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "Jornada siguiente")
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowForward,
+                contentDescription = stringResource(R.string.content_description_next_jornada),
+            )
         }
     }
 }
@@ -220,7 +227,7 @@ private fun TeamCrest(logoUrl: String?, modifier: Modifier = Modifier) {
 private fun MainScreenDrawerContent() {
     ModalDrawerSheet {
         Text(
-            text = "7metros",
+            text = stringResource(R.string.drawer_title),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier
@@ -236,10 +243,13 @@ private fun MainScreenDrawerContent() {
 @Composable
 private fun MainScreenTopBar(drawerState: DrawerState, scope: CoroutineScope) {
     CenterAlignedTopAppBar(
-        title = { Text("7metros") },
+        title = { Text(stringResource(R.string.app_bar_title)) },
         navigationIcon = {
             IconButton(onClick = { scope.launch { drawerState.open() } }) {
-                Icon(Icons.Default.Menu, contentDescription = "Abrir menú")
+                Icon(
+                    Icons.Default.Menu,
+                    contentDescription = stringResource(R.string.content_description_open_drawer),
+                )
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(
@@ -256,6 +266,7 @@ private fun MainScreenBottomBar(selectedTab: BottomBarTab, onTabSelected: (Botto
         containerColor = MaterialTheme.colorScheme.primary,
     ) {
         BottomBarTab.entries.forEach { tab ->
+            val label = stringResource(tab.labelRes)
             NavigationBarItem(
                 selected = tab == selectedTab,
                 onClick = { onTabSelected(tab) },
@@ -265,10 +276,10 @@ private fun MainScreenBottomBar(selectedTab: BottomBarTab, onTabSelected: (Botto
                             BottomBarTab.Resultados -> Icons.AutoMirrored.Filled.List
                             BottomBarTab.Clasificacion -> Icons.Filled.Star
                         },
-                        contentDescription = tab.label,
+                        contentDescription = label,
                     )
                 },
-                label = { Text(tab.label) },
+                label = { Text(label) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.onPrimary,
                     selectedTextColor = MaterialTheme.colorScheme.onPrimary,
