@@ -13,7 +13,7 @@
 
 ## 3. Match-row text styles
 
-- [ ] 3.1 Add `teamNameText`, `matchScoreText` (bold weight, larger size, `fontFeatureSettings = "tnum"` for tabular digits), and `matchStatusText` (smaller size) `TextStyle` vals to `theme/Type.kt` per design.md's Decisions, leaving color unset there (applied at the call site via `MaterialTheme.colorScheme`, since `Type.kt` isn't a composable context); verify a Compose preview of `matchScoreText` with two scores of different digit counts (e.g. "9 - 10" and "22 - 20") renders both at the same text width.
+- [x] 3.1 Add `teamNameText`, `matchScoreText` (bold weight, larger size, `fontFeatureSettings = "tnum"` for tabular digits), and `matchStatusText` (smaller size) `TextStyle` vals to `theme/Type.kt` per design.md's Decisions, leaving color unset there (applied at the call site via `MaterialTheme.colorScheme`, since `Type.kt` isn't a composable context); verify a Compose preview of `matchScoreText` with two scores of different digit counts (e.g. "9 - 10" and "22 - 20") renders both at the same text width.
 
 ## 4. MatchRow layout and state-driven match info
 

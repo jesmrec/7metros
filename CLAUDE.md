@@ -114,9 +114,11 @@ type of information (scores, standings, etc.), not tied to a single provider.
   via `buildUponDefaultConfig = true`, so it only lists what diverges from
   them). Documented exceptions: `MagicNumber` excluded for
   `7metros-presentation` (Compose layout literals like `16.dp`/`0.7f`
-  aren't bugs), and `FunctionNaming` ignores `@Composable` functions
+  aren't bugs), `FunctionNaming` ignores `@Composable` functions
   (detekt's default naming rule otherwise contradicts the mandatory
-  PascalCase convention for composables).
+  PascalCase convention for composables), and `UnusedPrivateMember`
+  ignores `@Preview` functions (tooling renders them, not application
+  code, so detekt can't see the call site).
 - Zero-tolerance: any finding — warning or error — fails the build.
   `ignoreFailures` stays at Gradle's default (`false`), there is no
   baseline file, and `check` depends on `detekt`. `./gradlew detekt` /
