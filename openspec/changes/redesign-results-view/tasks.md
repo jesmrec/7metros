@@ -2,8 +2,8 @@
 
 ## 1. Instrumented-test scaffolding
 
-- [ ] 1.1 Add `testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"` to `7metros-presentation`'s `android {}` block, and the `androidx.test`/Compose-test dependencies `7metros` already declares (`androidx.espresso.core`, `androidx.junit`, `androidx.compose.ui.test.junit4`, debug-only `androidx.compose.ui.test.manifest`) to its `build.gradle.kts`; verify `./gradlew :7metros-presentation:assembleDebugAndroidTest` succeeds.
-- [ ] 1.2 Create `7metros-presentation/src/androidTest/.../MatchRowTest.kt` with a `createComposeRule()` and one smoke test rendering a finished-match fixture and asserting its score text is shown, to confirm the harness works end to end; verify `./gradlew :7metros-presentation:connectedDebugAndroidTest` passes it on a connected device or emulator.
+- [x] 1.1 Add `testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"` to `7metros-presentation`'s `android {}` block, and the `androidx.test`/Compose-test dependencies `7metros` already declares (`androidx.espresso.core`, `androidx.junit`, `androidx.compose.ui.test.junit4`, debug-only `androidx.compose.ui.test.manifest`) to its `build.gradle.kts`; verify `./gradlew :7metros-presentation:assembleDebugAndroidTest` succeeds.
+- [x] 1.2 Create `7metros-presentation/src/androidTest/.../MatchRowTest.kt` with a `createComposeRule()` and one smoke test rendering a finished-match fixture and asserting its score text is shown, to confirm the harness works end to end; verify `./gradlew :7metros-presentation:connectedDebugAndroidTest` passes it on a connected device or emulator.
 
 ## 2. Translatable string resources
 

@@ -177,7 +177,7 @@ private val KICKOFF_FORMAT = DateTimeFormatter.ofPattern("EEE dd/MM HH:mm", Loca
 private fun MatchStatus.shortLabel(): String = if (this == MatchStatus.FINISHED) "F" else name
 
 @Composable
-private fun MatchRow(match: Match) {
+internal fun MatchRow(match: Match) {
     val scoreText = match.score?.let { "${it.home} - ${it.away}" } ?: "- : -"
     val statusLabel = match.status.shortLabel()
     val statusText = when {
