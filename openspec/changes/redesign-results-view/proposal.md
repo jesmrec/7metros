@@ -46,9 +46,13 @@ of that review.
   (fixed-width) figures so scores of different digit counts don't shift the
   center column's alignment from row to row.
 - Render a live match's score and status/minute text (every state above
-  except not-yet-played and finished) in a distinct color, with a small
-  dot preceding the status/minute line, so an in-progress match is
-  identifiable at a glance without reading the text.
+  except not-yet-played and finished) in a distinct color, so an
+  in-progress match is identifiable at a glance without reading the text.
+  A static dot precedes the status/minute line to reinforce that: two
+  dots, one highlighted for the active half, during first/second half (so
+  the same-looking minute doesn't read as identical info in both halves);
+  a single dot for extra time and penalty shootout; no dot at half-time,
+  since the game is paused rather than running.
 - Move every user-facing string on this screen - the new match-info strings
   and the screen's existing hardcoded Spanish literals (tab labels, app bar,
   drawer title, jornada header, loading/empty/error text, content

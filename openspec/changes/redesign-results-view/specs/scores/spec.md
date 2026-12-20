@@ -52,11 +52,19 @@ The system SHALL show the current jornada's matches on screen when the app is op
 ## ADDED Requirements
 
 ### Requirement: A live match's info is visually flagged as in-progress
-The system SHALL render a live match's score, and its status/minute text when shown, in a color distinct from the screen's neutral text color, and SHALL precede that status/minute line with a small static dot in the same color. The indicator does not animate, blink, or move.
+The system SHALL render a live match's score, and its status/minute text when shown, in a color distinct from the screen's neutral text color, and SHALL precede a status/minute line with a static dot indicator appropriate to that phase, per the scenarios below. The indicator does not animate, blink, or move.
 
-#### Scenario: A live match with a status/minute line shows the live color and a static dot
-- **WHEN** a match is in progress in a phase with a status/minute line (first half, second half, extra time, half-time, penalty shootout)
-- **THEN** its score and status/minute text are shown in the live-state color, and a small static dot in that color precedes the status/minute line
+#### Scenario: A live match in first or second half shows which half is active
+- **WHEN** a match is in progress in a phase that reports an elapsed minute (first half, second half)
+- **THEN** its score and minute are shown in the live-state color, preceded by two dots in that color, with the dot for the currently active half filled and the other dimmed
+
+#### Scenario: A live match in extra time or a penalty shootout shows the live color and a single static dot
+- **WHEN** a match is in progress in extra time or a penalty shootout
+- **THEN** its score and status/minute text are shown in the live-state color, and a single small static dot in that color precedes the status/minute line
+
+#### Scenario: A match at half-time shows the live color with no dot
+- **WHEN** a match is at half-time
+- **THEN** its score and half-time label are shown in the live-state color, with no dot, since the game is paused rather than running
 
 #### Scenario: A live match with no minute shows the live color without a dot
 - **WHEN** a match is in progress in an unrecognized phase with no elapsed minute available

@@ -20,4 +20,6 @@
     <string name="match_info_half_time">Descanso</string>
     <string name="match_info_penalties">Penaltis</string>
     <string name="match_info_extra_time_marker">ET</string>
+    <string name="content_description_first_half">Primera parte</string>
+    <string name="content_description_second_half">Segunda parte</string>
 </resources>
