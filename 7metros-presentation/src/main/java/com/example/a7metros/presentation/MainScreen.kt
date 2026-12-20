@@ -113,7 +113,7 @@ fun MainScreen(
 }
 
 @Composable
-private fun ScoresContent(
+internal fun ScoresContent(
     uiState: ScoresUiState,
     onPreviousJornada: () -> Unit = {},
     onNextJornada: () -> Unit = {},

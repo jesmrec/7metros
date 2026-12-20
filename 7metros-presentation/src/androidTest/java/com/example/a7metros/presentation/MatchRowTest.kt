@@ -195,6 +195,26 @@ class MatchRowTest {
         composeTestRule.onNodeWithText("Penaltis").assertIsDisplayed()
     }
 
+    // Reachable in practice: AsobalResultsParser attaches a minute to any status text it
+    // doesn't recognize, which maps to IN_PROGRESS (see AsobalResultsParserTest's
+    // "treats an unrecognized status label as in progress"). Exercises the generic
+    // minute branch's plain-text path, as opposed to EXTRA_TIME's "ET"-prefixed one.
+    @Test
+    fun liveMatchInUnrecognizedPhaseWithMinute_showsScoreAndPlainMinute() {
+        renderMatch(
+            Match(
+                homeTeam = homeTeam,
+                awayTeam = awayTeam,
+                score = Score(home = 22, away = 20),
+                status = MatchStatus.IN_PROGRESS,
+                minute = 61,
+            ),
+        )
+
+        composeTestRule.onNodeWithText("22 - 20", substring = true).assertIsDisplayed()
+        composeTestRule.onNodeWithText("61'").assertIsDisplayed()
+    }
+
     @Test
     fun liveMatchWithNoMinute_showsOnlyScore() {
         renderMatch(
