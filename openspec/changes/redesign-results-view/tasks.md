@@ -26,7 +26,7 @@
 
 ## 5. Documentation
 
-- [ ] 5.1 Update `CLAUDE.md` to note that `7metros-presentation` now owns its own `androidTest` source set (instrumented tests for the presentation layer no longer need to go through `7metros`) and its own `res/values/strings.xml` for screen text, following the existing per-module documentation style.
+- [x] 5.1 Update `CLAUDE.md` to note that `7metros-presentation` now owns its own `androidTest` source set (instrumented tests for the presentation layer no longer need to go through `7metros`) and its own `res/values/strings.xml` for screen text, following the existing per-module documentation style.
 
 ## Workflow follow-up
 

@@ -36,7 +36,7 @@ type of information (scores, standings, etc.), not tied to a single provider.
 | Module | Plugin | Depends on | Responsibility |
 |---|---|---|---|
 | `7metros` | android application | all modules | Entry point (`MainActivity`), manifest, app resources, DI composition root (`App`) |
-| `7metros-presentation` | android library + compose | `domain` | Compose screens, theme, ViewModels |
+| `7metros-presentation` | android library + compose | `domain` | Compose screens, theme, ViewModels, screen string resources (`res/values/strings.xml`) |
 | `7metros-domain` | kotlin jvm | — | Models, use cases, repository interfaces |
 | `7metros-data` | kotlin jvm | `domain`, `datasource` | Repository implementations; picks or merges sources |
 | `7metros-datasource` | kotlin jvm | `network` | One scraper per provider behind a common data-source abstraction |
@@ -99,7 +99,10 @@ type of information (scores, standings, etc.), not tied to a single provider.
 
 - **Presentation layer**: instrumented UI tests, verifying the UI reacts
   correctly and renders the right information for different data sets coming
-  from the layers below.
+  from the layers below. `7metros-presentation` owns its own `androidTest`
+  source set (`testInstrumentationRunner` and the `androidx.test`/Compose-test
+  dependencies configured in its own `build.gradle.kts`) — these tests no
+  longer need to go through the `7metros` app module.
 - **Rest of the layers** (use cases, repositories, data sources, network...):
   unit tests.
 - All tests run in CI on every change.
