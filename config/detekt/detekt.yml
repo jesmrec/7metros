@@ -4,6 +4,8 @@ build:
 style:
   MagicNumber:
     excludes: ['**/7metros-presentation/**']
+  UnusedPrivateMember:
+    ignoreAnnotated: ['Preview']
 
 naming:
   FunctionNaming:

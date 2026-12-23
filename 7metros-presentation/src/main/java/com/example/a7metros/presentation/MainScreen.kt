@@ -2,13 +2,11 @@ package com.example.a7metros.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -43,20 +41,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import coil3.compose.AsyncImage
-import com.example.a7metros.domain.Match
-import com.example.a7metros.domain.MatchStatus
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
-private enum class BottomBarTab(val label: String) {
-    Resultados("Resultados"),
-    Clasificacion("Clasificación"),
+private enum class BottomBarTab(val labelRes: Int) {
+    Resultados(R.string.tab_resultados),
+    Clasificacion(R.string.tab_clasificacion),
 }
 
 @Composable
@@ -120,14 +113,14 @@ fun MainScreen(
 }
 
 @Composable
-private fun ScoresContent(
+internal fun ScoresContent(
     uiState: ScoresUiState,
     onPreviousJornada: () -> Unit = {},
     onNextJornada: () -> Unit = {},
 ) {
     when (uiState) {
         is ScoresUiState.Loading -> Text(
-            text = "Cargando resultados…",
+            text = stringResource(R.string.loading_matches),
             modifier = Modifier.padding(16.dp),
         )
         is ScoresUiState.Matches -> Column(
@@ -137,14 +130,19 @@ private fun ScoresContent(
                 .padding(16.dp),
         ) {
             JornadaHeader(uiState.jornada, onPreviousJornada, onNextJornada)
-            uiState.matches.forEach { match -> MatchRow(match) }
+            uiState.matches.forEachIndexed { index, match ->
+                if (index > 0) {
+                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+                }
+                MatchRow(match)
+            }
         }
         is ScoresUiState.Empty -> Column(modifier = Modifier.padding(16.dp)) {
             JornadaHeader(uiState.jornada, onPreviousJornada, onNextJornada)
-            Text(text = "No hay partidos disponibles")
+            Text(text = stringResource(R.string.empty_matches))
         }
         is ScoresUiState.Failure -> Text(
-            text = "No se han podido cargar los resultados",
+            text = stringResource(R.string.error_loading_matches),
             modifier = Modifier.padding(16.dp),
         )
     }
@@ -159,60 +157,21 @@ private fun JornadaHeader(jornada: Int, onPreviousJornada: () -> Unit, onNextJor
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         IconButton(onClick = onPreviousJornada) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Jornada anterior")
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = stringResource(R.string.content_description_previous_jornada),
+            )
         }
         Text(
-            text = "Jornada $jornada",
+            text = stringResource(R.string.jornada_header, jornada),
             style = MaterialTheme.typography.titleMedium,
         )
         IconButton(onClick = onNextJornada) {
-            Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "Jornada siguiente")
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowForward,
+                contentDescription = stringResource(R.string.content_description_next_jornada),
+            )
         }
-    }
-}
-
-private val KICKOFF_FORMAT = DateTimeFormatter.ofPattern("EEE dd/MM HH:mm", Locale.forLanguageTag("es-ES"))
-
-// "FINISHED" left no room for the crest next to it in the match row - "F" fits instead.
-private fun MatchStatus.shortLabel(): String = if (this == MatchStatus.FINISHED) "F" else name
-
-@Composable
-private fun MatchRow(match: Match) {
-    val scoreText = match.score?.let { "${it.home} - ${it.away}" } ?: "- : -"
-    val statusLabel = match.status.shortLabel()
-    val statusText = when {
-        match.minute != null -> "$statusLabel (${match.minute}')"
-        match.kickoff != null -> "$statusLabel (${KICKOFF_FORMAT.format(match.kickoff)})"
-        else -> statusLabel
-    }
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TeamCrest(match.homeTeam.logoUrl)
-            Text(text = "${match.homeTeam.mediumName} $scoreText ${match.awayTeam.mediumName} ($statusText)")
-        }
-        TeamCrest(
-            logoUrl = match.awayTeam.logoUrl,
-            modifier = Modifier.align(Alignment.TopEnd),
-        )
-    }
-}
-
-// No reserved space or placeholder when a team has no crest - the row renders using only
-// its medium name, same as before this feature existed.
-@Composable
-private fun TeamCrest(logoUrl: String?, modifier: Modifier = Modifier) {
-    if (logoUrl != null) {
-        AsyncImage(
-            model = logoUrl,
-            contentDescription = null,
-            modifier = modifier
-                .padding(horizontal = 4.dp)
-                .size(24.dp),
-        )
     }
 }
 
@@ -220,7 +179,7 @@ private fun TeamCrest(logoUrl: String?, modifier: Modifier = Modifier) {
 private fun MainScreenDrawerContent() {
     ModalDrawerSheet {
         Text(
-            text = "7metros",
+            text = stringResource(R.string.drawer_title),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier
@@ -236,10 +195,13 @@ private fun MainScreenDrawerContent() {
 @Composable
 private fun MainScreenTopBar(drawerState: DrawerState, scope: CoroutineScope) {
     CenterAlignedTopAppBar(
-        title = { Text("7metros") },
+        title = { Text(stringResource(R.string.app_bar_title)) },
         navigationIcon = {
             IconButton(onClick = { scope.launch { drawerState.open() } }) {
-                Icon(Icons.Default.Menu, contentDescription = "Abrir menú")
+                Icon(
+                    Icons.Default.Menu,
+                    contentDescription = stringResource(R.string.content_description_open_drawer),
+                )
             }
         },
         colors = TopAppBarDefaults.topAppBarColors(
@@ -256,6 +218,7 @@ private fun MainScreenBottomBar(selectedTab: BottomBarTab, onTabSelected: (Botto
         containerColor = MaterialTheme.colorScheme.primary,
     ) {
         BottomBarTab.entries.forEach { tab ->
+            val label = stringResource(tab.labelRes)
             NavigationBarItem(
                 selected = tab == selectedTab,
                 onClick = { onTabSelected(tab) },
@@ -265,10 +228,10 @@ private fun MainScreenBottomBar(selectedTab: BottomBarTab, onTabSelected: (Botto
                             BottomBarTab.Resultados -> Icons.AutoMirrored.Filled.List
                             BottomBarTab.Clasificacion -> Icons.Filled.Star
                         },
-                        contentDescription = tab.label,
+                        contentDescription = label,
                     )
                 },
-                label = { Text(tab.label) },
+                label = { Text(label) },
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = MaterialTheme.colorScheme.onPrimary,
                     selectedTextColor = MaterialTheme.colorScheme.onPrimary,

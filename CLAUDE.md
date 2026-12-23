@@ -36,7 +36,7 @@ type of information (scores, standings, etc.), not tied to a single provider.
 | Module | Plugin | Depends on | Responsibility |
 |---|---|---|---|
 | `7metros` | android application | all modules | Entry point (`MainActivity`), manifest, app resources, DI composition root (`App`) |
-| `7metros-presentation` | android library + compose | `domain` | Compose screens, theme, ViewModels |
+| `7metros-presentation` | android library + compose | `domain` | Compose screens, theme, ViewModels, screen string resources (`res/values/strings.xml`) |
 | `7metros-domain` | kotlin jvm | — | Models, use cases, repository interfaces |
 | `7metros-data` | kotlin jvm | `domain`, `datasource` | Repository implementations; picks or merges sources |
 | `7metros-datasource` | kotlin jvm | `network` | One scraper per provider behind a common data-source abstraction |
@@ -99,7 +99,10 @@ type of information (scores, standings, etc.), not tied to a single provider.
 
 - **Presentation layer**: instrumented UI tests, verifying the UI reacts
   correctly and renders the right information for different data sets coming
-  from the layers below.
+  from the layers below. `7metros-presentation` owns its own `androidTest`
+  source set (`testInstrumentationRunner` and the `androidx.test`/Compose-test
+  dependencies configured in its own `build.gradle.kts`) — these tests no
+  longer need to go through the `7metros` app module.
 - **Rest of the layers** (use cases, repositories, data sources, network...):
   unit tests.
 - All tests run in CI on every change.
@@ -114,9 +117,11 @@ type of information (scores, standings, etc.), not tied to a single provider.
   via `buildUponDefaultConfig = true`, so it only lists what diverges from
   them). Documented exceptions: `MagicNumber` excluded for
   `7metros-presentation` (Compose layout literals like `16.dp`/`0.7f`
-  aren't bugs), and `FunctionNaming` ignores `@Composable` functions
+  aren't bugs), `FunctionNaming` ignores `@Composable` functions
   (detekt's default naming rule otherwise contradicts the mandatory
-  PascalCase convention for composables).
+  PascalCase convention for composables), and `UnusedPrivateMember`
+  ignores `@Preview` functions (tooling renders them, not application
+  code, so detekt can't see the call site).
 - Zero-tolerance: any finding — warning or error — fails the build.
   `ignoreFailures` stays at Gradle's default (`false`), there is no
   baseline file, and `check` depends on `detekt`. `./gradlew detekt` /
