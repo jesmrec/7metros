@@ -33,6 +33,10 @@ See proposal.md - Why/What Changes for motivation. Relevant current state:
 - Make the goal-and-ball motif work as: a static full-color adaptive icon, a
   monochrome themed-icon silhouette, an animated splash icon, and a static
   in-app logo — four renderings of one consistent shape.
+- Give the ball a single fill color plus a "7m" monogram (replacing the
+  original three-wedge seam pattern) and the goal a net, both as blocky
+  shapes consistent with the existing pixel-art rectangle style, so the icon
+  reads as a labeled handball goal rather than an abstract ball pattern.
 - Keep the brand blue numerically identical everywhere even though it can't
   be a single physical resource across the `7metros`/`7metros-presentation`
   module boundary.
@@ -88,7 +92,7 @@ considered: introduce a new `kotlin.jvm` or Android-library module purely to
 host shared color constants. Rejected as disproportionate for two hex values
 in a greenfield app with no other cross-cutting resource yet.
 
-### 5. Splash animation: a short ball-into-goal motion via `AnimatedVectorDrawable` `objectAnimator`s on the existing path/group structure
+### 5. Splash animation: a ball-into-goal toss-and-bounce via `AnimatedVectorDrawable` `objectAnimator`s on the existing path/group structure
 Reuses the static foreground art as the animated vector's target, animating
 the ball group's translation (from outside the goal mouth to resting inside
 it) with `<animated-vector>` + `<target>` + `objectAnimator`, staying inside
@@ -98,6 +102,45 @@ Alternative considered: a path-morph (seams drawing in) like a "trim path"
 reveal. Rejected in favor of the ball-into-goal motion because it reads
 unambiguously as "scoring," reinforcing the scores-app identity rather than
 being a generic reveal effect.
+
+Tuned after an initial pass felt too subtle to notice: duration raised from
+380ms to 850ms (`windowSplashScreenAnimationDuration` raised from 400ms to
+900ms to match, both still comfortably under the API's ~1000ms practical
+cap), the translate distance increased, an `overshoot` interpolator swapped
+in for `decelerate_cubic` on the translate (so the ball overshoots its
+resting spot and bounces back rather than sliding smoothly to a stop), and
+a `rotation` `objectAnimator` (30°→0°, `decelerate_cubic`) added so the ball
+visibly spins as it settles. Rotation needs a pivot at the ball's own center
+(`android:pivotX`/`pivotY` on `ball_group`, matching the ball's authored
+center in each viewport), since a group's default pivot is the viewport
+origin.
+
+### 6. "7m" monogram and goal net as blocky geometric shapes, not imported letterforms or a fine mesh
+The ball's navy "7m" is built from simple rectangles and a quadrilateral
+(matching how the goal frame's own bands are authored), not real font
+outlines — there's no text-to-path tooling in this project's toolchain
+(confirmed: no `matplotlib`, `inkscape`, or `rsvg-convert` available), and a
+blocky treatment matches the icon's existing pixel-art aesthetic better than
+a precise font would at launcher-icon sizes anyway. The net is a simple
+axis-aligned grid (4 vertical + 4 horizontal thin strokes, ~45% white alpha)
+filling the goal mouth behind the ball, rather than a diagonal crosshatch —
+straight lines stay crisp at small sizes where a diagonal mesh would alias,
+and they match the frame's own axis-aligned band style. Both were validated
+visually before being committed, via a throwaway Python/Pillow script
+rendering the exact same rectangle coordinates later hand-transcribed into
+the vector XML (scaled by the standard 20/9 factor for the 240-viewport
+splash copy) — not via any project tooling, and not kept in the repo.
+
+### 7. Reuse the drawer logo drawable in the scores loading/empty states, not a new asset
+`ScoresContent`'s `Loading` and `Empty` branches now render the same
+`ic_app_logo` drawable already used for the drawer header (`Image` +
+`painterResource`), rather than introducing another icon variant. Loading
+pulses its alpha (0.4↔1.0, 700ms, `rememberInfiniteTransition`) to signal
+activity; Empty renders it at a fixed 0.4 alpha as a quiet placeholder.
+Decorative in both cases (`contentDescription = null`, matching the drawer
+header's existing pattern), with `testTag`s (`loading_logo`, `empty_logo`)
+for instrumented assertions. Notification icons were explicitly deferred —
+the app has no notifications yet, so there's nothing to brand there.
 
 ## Risks / Trade-offs
 
@@ -119,3 +162,9 @@ being a generic reveal effect.
   slower and less visually refined than an imported professionally designed
   SVG would be. Accepted for this change given no design resource is
   available; revisit if/when a real design asset becomes available.
+- **[Trade-off]** The blocky "7m" monogram (Decision 6) is a hand-built
+  approximation of letterforms, not real typography — legible at the sizes
+  this icon actually renders at, but it wouldn't scale up well (e.g. a store
+  listing image or a large promotional asset) without redrawing. Accepted
+  since every current use of this art is small (launcher, splash, 40dp
+  drawer logo, 64dp loading/empty placeholders).

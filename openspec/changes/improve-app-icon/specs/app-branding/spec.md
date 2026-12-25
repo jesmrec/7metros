@@ -30,6 +30,17 @@ square, square).
   what each mask shape itself removes, with no part of the motif reading
   as an unrelated shape (e.g. a cross or asterisk)
 
+### Requirement: Ball depicts a single-color "7m" monogram, goal shows a net
+The goal-and-ball motif's ball SHALL be a single fill color bearing a "7m"
+monogram (not a multi-color seam/panel pattern), and the goal frame's mouth
+SHALL show a net behind the ball, across every rendering of the motif
+(launcher icon, splash icon, in-app logo).
+
+#### Scenario: Ball and net inspected on any rendering of the motif
+- **WHEN** the launcher icon, splash icon, or in-app logo is inspected
+- **THEN** the ball is a single solid color with a legible "7m" monogram on
+  it, and a net is visible filling the goal's mouth behind the ball
+
 ### Requirement: Themed monochrome icon variant
 The launcher icon SHALL provide a monochrome foreground variant for
 Android's themed-icon mode (Android 13+ "Material You" icons), using the
@@ -79,6 +90,21 @@ definition, so the name cannot drift between surfaces.
 - **WHEN** the main screen and its drawer header are both visible
 - **THEN** the app name text in the top bar and the app name text in the
   drawer header are identical
+
+### Requirement: App logo shown in the scores loading and empty states
+When the scores screen has nothing else to show (loading, or no matches for
+the selected jornada), it SHALL display the same app logo used in the
+drawer header, so the brand mark appears wherever the scores list itself is
+blank.
+
+#### Scenario: Scores are loading
+- **WHEN** the scores screen is in its loading state
+- **THEN** the app logo is displayed alongside the loading message
+
+#### Scenario: No matches for the selected jornada
+- **WHEN** the scores screen is in its empty state (no matches for the
+  selected jornada)
+- **THEN** the app logo is displayed alongside the empty-state message
 
 ### Requirement: Consistent brand color across branding surfaces
 The launcher icon, splash screen background, and drawer header SHALL all

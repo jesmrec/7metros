@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_bar_title">7metros</string>
-    <string name="drawer_title">7metros</string>
+    <!-- Single source for the app's name; 7metros/AndroidManifest.xml's
+         android:label also resolves to this (app depends on presentation,
+         so its merged resources are visible there). -->
+    <string name="app_name">7metros</string>
 
     <string name="tab_resultados">Resultados</string>
     <string name="tab_clasificacion">Clasificación</string>
