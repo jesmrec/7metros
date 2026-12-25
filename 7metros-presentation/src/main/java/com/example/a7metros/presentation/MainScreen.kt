@@ -1,5 +1,12 @@
 package com.example.a7metros.presentation
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -7,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -41,7 +49,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CoroutineScope
@@ -119,10 +130,36 @@ internal fun ScoresContent(
     onNextJornada: () -> Unit = {},
 ) {
     when (uiState) {
-        is ScoresUiState.Loading -> Text(
-            text = stringResource(R.string.loading_matches),
-            modifier = Modifier.padding(16.dp),
-        )
+        is ScoresUiState.Loading -> Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            val pulseTransition = rememberInfiniteTransition(label = "loading_logo_pulse")
+            val logoAlpha by pulseTransition.animateFloat(
+                initialValue = 0.4f,
+                targetValue = 1f,
+                animationSpec = infiniteRepeatable(
+                    animation = tween(durationMillis = 700, easing = FastOutSlowInEasing),
+                    repeatMode = RepeatMode.Reverse,
+                ),
+                label = "loading_logo_alpha",
+            )
+            Image(
+                painter = painterResource(R.drawable.ic_app_logo),
+                contentDescription = null,
+                alpha = logoAlpha,
+                modifier = Modifier
+                    .size(96.dp)
+                    .testTag("loading_logo"),
+            )
+            Text(
+                text = stringResource(R.string.loading_matches),
+                modifier = Modifier.padding(top = 16.dp),
+            )
+        }
         is ScoresUiState.Matches -> Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -139,7 +176,24 @@ internal fun ScoresContent(
         }
         is ScoresUiState.Empty -> Column(modifier = Modifier.padding(16.dp)) {
             JornadaHeader(uiState.jornada, onPreviousJornada, onNextJornada)
-            Text(text = stringResource(R.string.empty_matches))
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Image(
+                    painter = painterResource(R.drawable.ic_app_logo),
+                    contentDescription = null,
+                    alpha = 0.4f,
+                    modifier = Modifier
+                        .padding(top = 24.dp)
+                        .size(96.dp)
+                        .testTag("empty_logo"),
+                )
+                Text(
+                    text = stringResource(R.string.empty_matches),
+                    modifier = Modifier.padding(top = 16.dp),
+                )
+            }
         }
         is ScoresUiState.Failure -> Text(
             text = stringResource(R.string.error_loading_matches),
@@ -176,26 +230,38 @@ private fun JornadaHeader(jornada: Int, onPreviousJornada: () -> Unit, onNextJor
 }
 
 @Composable
-private fun MainScreenDrawerContent() {
+internal fun MainScreenDrawerContent() {
     ModalDrawerSheet {
-        Text(
-            text = stringResource(R.string.drawer_title),
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onPrimary,
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(MaterialTheme.colorScheme.primary)
                 .padding(16.dp),
-        )
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Image(
+                painter = painterResource(R.drawable.ic_app_logo),
+                contentDescription = null,
+                modifier = Modifier
+                    .size(56.dp)
+                    .testTag("app_logo"),
+            )
+            Text(
+                text = stringResource(R.string.app_name),
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onPrimary,
+            )
+        }
         HorizontalDivider()
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun MainScreenTopBar(drawerState: DrawerState, scope: CoroutineScope) {
+internal fun MainScreenTopBar(drawerState: DrawerState, scope: CoroutineScope) {
     CenterAlignedTopAppBar(
-        title = { Text(stringResource(R.string.app_bar_title)) },
+        title = { Text(stringResource(R.string.app_name)) },
         navigationIcon = {
             IconButton(onClick = { scope.launch { drawerState.open() } }) {
                 Icon(

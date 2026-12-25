@@ -1,34 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Static end-state of the goal-and-ball motif (solid-yellow ball with a
+     navy "7m" monogram, resting in the goal), at the same proportions as
+     ic_launcher_foreground.xml, scaled to this 240x240 viewport. Wrapped by
+     splash_icon_animated.xml, which translates
+     "ball_group" in from outside the goal; this file alone is also what
+     shows if that animation is skipped or cut short, so it must stand on
+     its own as a complete, legible image. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="240dp"
     android:height="240dp"
     android:viewportWidth="240"
     android:viewportHeight="240">
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M120,51C158.108,51 189,81.892 189,120C189,158.108 158.108,189 120,189C81.892,189 51,158.108 51,120C51,81.892 81.892,51 120,51Z" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#0277BD"
-        android:strokeWidth="7"
-        android:strokeLineCap="round"
-        android:pathData="M120,52Q75,120 120,188" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#0277BD"
-        android:strokeWidth="7"
-        android:strokeLineCap="round"
-        android:pathData="M120,52Q165,120 120,188" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#0277BD"
-        android:strokeWidth="7"
-        android:strokeLineCap="round"
-        android:pathData="M53,120Q120,80 187,120" />
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#0277BD"
-        android:strokeWidth="7"
-        android:strokeLineCap="round"
-        android:pathData="M53,120Q120,160 187,120" />
+    <!-- Crossbar: 5 equal-width bands, uniformly alternating red/white/red/
+         white/red — an odd count so both ends land on red without any band
+         doubling up. -->
+    <path android:fillColor="#D32F2F" android:pathData="M53.33,53.33h26.67v17.78h-26.67z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M80.00,53.33h26.67v17.78h-26.67z" />
+    <path android:fillColor="#D32F2F" android:pathData="M106.67,53.33h26.66v17.78h-26.66z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M133.33,53.33h26.67v17.78h-26.67z" />
+    <path android:fillColor="#D32F2F" android:pathData="M160.00,53.33h26.67v17.78h-26.67z" />
+    <!-- Left post: 5 equal-width bands, uniformly alternating red/white/red/
+         white/red, so the top band matches the crossbar's red corner. -->
+    <path android:fillColor="#D32F2F" android:pathData="M53.33,71.11h17.78v22.22h-17.78z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M53.33,93.33h17.78v22.22h-17.78z" />
+    <path android:fillColor="#D32F2F" android:pathData="M53.33,115.56h17.78v22.22h-17.78z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M53.33,137.78h17.78v22.22h-17.78z" />
+    <path android:fillColor="#D32F2F" android:pathData="M53.33,160.00h17.78v22.22h-17.78z" />
+    <!-- Right post: 5 equal-width bands, uniformly alternating red/white/red/
+         white/red, so the top band matches the crossbar's red corner. -->
+    <path android:fillColor="#D32F2F" android:pathData="M168.89,71.11h17.78v22.22h-17.78z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M168.89,93.33h17.78v22.22h-17.78z" />
+    <path android:fillColor="#D32F2F" android:pathData="M168.89,115.56h17.78v22.22h-17.78z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M168.89,137.78h17.78v22.22h-17.78z" />
+    <path android:fillColor="#D32F2F" android:pathData="M168.89,160.00h17.78v22.22h-17.78z" />
+    <!-- Net: grid filling the goal mouth, behind the ball -->
+    <group android:name="net_group">
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="2.22" android:strokeAlpha="0.45" android:pathData="M88.89,71.11L88.89,182.22" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="2.22" android:strokeAlpha="0.45" android:pathData="M111.11,71.11L111.11,182.22" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="2.22" android:strokeAlpha="0.45" android:pathData="M133.33,71.11L133.33,182.22" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="2.22" android:strokeAlpha="0.45" android:pathData="M155.56,71.11L155.56,182.22" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="2.22" android:strokeAlpha="0.45" android:pathData="M71.11,93.33L168.89,93.33" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="2.22" android:strokeAlpha="0.45" android:pathData="M71.11,115.56L168.89,115.56" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="2.22" android:strokeAlpha="0.45" android:pathData="M71.11,137.78L168.89,137.78" />
+        <path android:strokeColor="#FFFFFF" android:strokeWidth="2.22" android:strokeAlpha="0.45" android:pathData="M71.11,160.00L168.89,160.00" />
+    </group>
+    <!-- Ball, resting in the goal mouth: solid yellow with a navy "7m" monogram -->
+    <group android:name="ball_group" android:pivotX="120.00" android:pivotY="124.44">
+        <path
+            android:fillColor="#FFC107"
+            android:pathData="M86.67,124.44A33.33,33.33 0,1,0 153.33,124.44A33.33,33.33 0,1,0 86.67,124.44Z" />
+        <path android:fillColor="#1B2E4A" android:pathData="M97.78,104.44h17.78v6.67h-17.78z" />
+        <path android:fillColor="#1B2E4A" android:pathData="M108.89,111.11L115.56,111.11L102.22,144.44L95.56,144.44Z" />
+        <path android:fillColor="#1B2E4A" android:pathData="M122.22,117.78h4.44v26.67h-4.44z" />
+        <path android:fillColor="#1B2E4A" android:pathData="M126.67,117.78h17.78v6.67h-17.78z" />
+        <path android:fillColor="#1B2E4A" android:pathData="M131.11,124.44h4.44v20.00h-4.44z" />
+        <path android:fillColor="#1B2E4A" android:pathData="M140.00,124.44h4.44v20.00h-4.44z" />
+    </group>
 </vector>
