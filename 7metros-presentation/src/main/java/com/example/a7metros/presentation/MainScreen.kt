@@ -130,75 +130,98 @@ internal fun ScoresContent(
     onNextJornada: () -> Unit = {},
 ) {
     when (uiState) {
-        is ScoresUiState.Loading -> Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            val pulseTransition = rememberInfiniteTransition(label = "loading_logo_pulse")
-            val logoAlpha by pulseTransition.animateFloat(
-                initialValue = 0.4f,
-                targetValue = 1f,
-                animationSpec = infiniteRepeatable(
-                    animation = tween(durationMillis = 700, easing = FastOutSlowInEasing),
-                    repeatMode = RepeatMode.Reverse,
-                ),
-                label = "loading_logo_alpha",
-            )
-            Image(
-                painter = painterResource(R.drawable.ic_app_logo),
-                contentDescription = null,
-                alpha = logoAlpha,
-                modifier = Modifier
-                    .size(96.dp)
-                    .testTag("loading_logo"),
-            )
-            Text(
-                text = stringResource(R.string.loading_matches),
-                modifier = Modifier.padding(top = 16.dp),
-            )
-        }
-        is ScoresUiState.Matches -> Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-        ) {
-            JornadaHeader(uiState.jornada, onPreviousJornada, onNextJornada)
-            uiState.matches.forEachIndexed { index, match ->
-                if (index > 0) {
-                    HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
-                }
-                MatchRow(match)
-            }
-        }
-        is ScoresUiState.Empty -> Column(modifier = Modifier.padding(16.dp)) {
-            JornadaHeader(uiState.jornada, onPreviousJornada, onNextJornada)
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Image(
-                    painter = painterResource(R.drawable.ic_app_logo),
-                    contentDescription = null,
-                    alpha = 0.4f,
-                    modifier = Modifier
-                        .padding(top = 24.dp)
-                        .size(96.dp)
-                        .testTag("empty_logo"),
-                )
-                Text(
-                    text = stringResource(R.string.empty_matches),
-                    modifier = Modifier.padding(top = 16.dp),
-                )
-            }
-        }
+        is ScoresUiState.Loading -> LoadingContent()
+        is ScoresUiState.Matches -> MatchesContent(uiState, onPreviousJornada, onNextJornada)
+        is ScoresUiState.Empty -> EmptyContent(uiState, onPreviousJornada, onNextJornada)
         is ScoresUiState.Failure -> Text(
             text = stringResource(R.string.error_loading_matches),
             modifier = Modifier.padding(16.dp),
         )
+    }
+}
+
+@Composable
+private fun LoadingContent() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        val pulseTransition = rememberInfiniteTransition(label = "loading_logo_pulse")
+        val logoAlpha by pulseTransition.animateFloat(
+            initialValue = 0.4f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 700, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse,
+            ),
+            label = "loading_logo_alpha",
+        )
+        Image(
+            painter = painterResource(R.drawable.ic_app_logo),
+            contentDescription = null,
+            alpha = logoAlpha,
+            modifier = Modifier
+                .size(96.dp)
+                .testTag("loading_logo"),
+        )
+        Text(
+            text = stringResource(R.string.loading_matches),
+            modifier = Modifier.padding(top = 16.dp),
+        )
+    }
+}
+
+@Composable
+private fun MatchesContent(
+    uiState: ScoresUiState.Matches,
+    onPreviousJornada: () -> Unit,
+    onNextJornada: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+    ) {
+        JornadaHeader(uiState.jornada, onPreviousJornada, onNextJornada)
+        uiState.matches.forEachIndexed { index, match ->
+            if (index > 0) {
+                HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
+            }
+            MatchRow(match)
+        }
+    }
+}
+
+@Composable
+private fun EmptyContent(
+    uiState: ScoresUiState.Empty,
+    onPreviousJornada: () -> Unit,
+    onNextJornada: () -> Unit,
+) {
+    Column(modifier = Modifier.padding(16.dp)) {
+        JornadaHeader(uiState.jornada, onPreviousJornada, onNextJornada)
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Image(
+                painter = painterResource(R.drawable.ic_app_logo),
+                contentDescription = null,
+                alpha = 0.4f,
+                modifier = Modifier
+                    .padding(top = 24.dp)
+                    .size(96.dp)
+                    .testTag("empty_logo"),
+            )
+            Text(
+                text = stringResource(R.string.empty_matches),
+                modifier = Modifier.padding(top = 16.dp),
+            )
+        }
     }
 }
 
