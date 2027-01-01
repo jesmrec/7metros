@@ -70,6 +70,17 @@ Konsist test function, checking imports (`.imports`) or package declarations
 keeps every check purely syntactic and avoids the classpath-resolution
 pitfalls Konsist's own docs flag for cross-module type checks.
 
+The "ViewModel-only domain access in presentation" check scopes to
+production code only (`Konsist.scopeFromProduction(module, "main")`), not
+the module's test sources. Running it against the full module (the other
+three checks' default) flagged `ScoresViewModelTest` as a violation purely
+because it constructs domain fixtures (`Match`, `Score`, ...) to drive the
+`ScoresViewModel` under test — a legitimate pattern, not a layering leak.
+The rule is about production code's structure, so test fixtures are out of
+scope for it. The other three checks keep full-module scope (including
+tests) since no equivalent false positive has shown up for them; narrow
+them the same way only if one does.
+
 ### CI wiring: none new
 Because the tests are plain JUnit4 tests in a module registered in
 `settings.gradle.kts`, `./gradlew test` already runs them, and
@@ -81,6 +92,13 @@ automatically. No new workflow file is needed.
 
 - **Konsist version drift** → pin the version in `gradle/libs.versions.toml`
   like every other dependency; bump deliberately, not via a floating range.
+  Pinned to `0.17.3`, not the latest `0.18.x` — `0.18.0`+ raises Konsist's
+  required JVM target from 11 to 17, which conflicts with this module's
+  (and the rest of the project's) Java 11 source/target compatibility. Same
+  kind of trap as the Coil `3.5.0`+ pin already documented in CLAUDE.md.
+  `0.18.0` also shipped a crash needing a same-week `0.18.1` hotfix, and the
+  project is only now cutting `1.0.0-alpha` builds — reinforces bumping
+  deliberately rather than automatically.
 - **False negative if a scraping-library import is aliased or fully
   qualified without an import statement** (e.g. `org.jsoup.Jsoup` used
   inline) → acceptable for the initial rule set; Kotlin style in this

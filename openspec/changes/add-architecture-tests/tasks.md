@@ -2,10 +2,10 @@
 
 ## 1. Module scaffolding
 
-- [ ] 1.1 Add Konsist's version and library coordinates to
+- [x] 1.1 Add Konsist's version and library coordinates to
       `gradle/libs.versions.toml`. Verify with `./gradlew help` (dependency
       resolves, no version-catalog errors).
-- [ ] 1.2 Create the `7metros-architecture-test` module (`kotlin.jvm`
+- [x] 1.2 Create the `7metros-architecture-test` module (`kotlin.jvm`
       plugin, `testImplementation` on Konsist and `libs.junit`, no
       `project(...)` dependencies) and register it in `settings.gradle.kts`.
       Verify with `./gradlew :7metros-architecture-test:compileTestKotlin`
@@ -17,18 +17,18 @@ All of these are unit-style JVM tests (the new module uses the
 `kotlin.jvm` plugin, not Android) run with `./gradlew
 :7metros-architecture-test:test`.
 
-- [ ] 2.1 Implement the "ViewModel-only domain access in presentation"
+- [x] 2.1 Implement the "ViewModel-only domain access in presentation"
       Konsist test (specs/architecture-conformance/spec.md). Run it against
       the current codebase; if it surfaces an existing violation, fix the
       violating `7metros-presentation` code in this task, then verify the
       test passes.
-- [ ] 2.2 Implement the "Scraping-library confinement" Konsist test
+- [x] 2.2 Implement the "Scraping-library confinement" Konsist test
       (`org.jsoup.*` imports confined to `7metros-datasource`). Run it and
       fix any violation it surfaces; verify the test passes.
-- [ ] 2.3 Implement the "HTTP-client confinement" Konsist test
+- [x] 2.3 Implement the "HTTP-client confinement" Konsist test
       (`okhttp3.*` imports confined to `7metros-network`). Run it and fix
       any violation it surfaces; verify the test passes.
-- [ ] 2.4 Implement the "Module package-root placement" Konsist test
+- [x] 2.4 Implement the "Module package-root placement" Konsist test
       (each module's classes under their `com.example.a7metros.<layer>`
       root). Run it and fix any violation it surfaces; verify the test
       passes.

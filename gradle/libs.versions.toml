@@ -16,6 +16,7 @@ kotlinxCoroutines = "1.10.2"
 koinBom = "4.2.2"
 coilBom = "3.4.0"
 mockitoKotlin = "6.3.0"
+konsist = "0.17.3"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -52,6 +53,7 @@ coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose" }
 coil-svg = { group = "io.coil-kt.coil3", name = "coil-svg" }
 coil-network-okhttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp" }
 mockito-kotlin = { group = "org.mockito.kotlin", name = "mockito-kotlin", version.ref = "mockitoKotlin" }
+konsist = { group = "com.lemonappdev", name = "konsist", version.ref = "konsist" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

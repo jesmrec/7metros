@@ -23,8 +23,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.example.a7metros.domain.Match
-import com.example.a7metros.domain.MatchStatus
 import com.example.a7metros.presentation.theme.matchScoreText
 import com.example.a7metros.presentation.theme.matchStatusText
 import com.example.a7metros.presentation.theme.teamNameText
@@ -42,7 +40,7 @@ private val HalfDotSpacing = 2.dp
 private const val INACTIVE_HALF_DOT_ALPHA = 0.25f
 
 @Composable
-internal fun MatchRow(match: Match) {
+internal fun MatchRow(match: MatchUiModel) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -57,9 +55,9 @@ internal fun MatchRow(match: Match) {
             modifier = Modifier.weight(1f),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TeamCrest(match.homeTeam.logoUrl)
+            TeamCrest(match.homeTeamLogoUrl)
             Text(
-                text = match.homeTeam.mediumName,
+                text = match.homeTeamName,
                 style = teamNameText,
                 textAlign = TextAlign.End,
                 maxLines = 1,
@@ -73,63 +71,67 @@ internal fun MatchRow(match: Match) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = match.awayTeam.mediumName,
+                text = match.awayTeamName,
                 style = teamNameText,
                 textAlign = TextAlign.Start,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
-            TeamCrest(match.awayTeam.logoUrl)
+            TeamCrest(match.awayTeamLogoUrl)
         }
     }
 }
 
 // Every status except not-yet-played and finished is a live phase - see the `scores` delta's
 // "live match's info is visually flagged as in-progress" requirement.
-private fun MatchStatus.isLive() = this != MatchStatus.NOT_YET_PLAYED && this != MatchStatus.FINISHED
+private fun MatchUiStatus.isLive() = this != MatchUiStatus.NOT_YET_PLAYED && this != MatchUiStatus.FINISHED
 
 @Composable
-private fun MatchInfo(match: Match, modifier: Modifier = Modifier) {
+private fun MatchInfo(match: MatchUiModel, modifier: Modifier = Modifier) {
     val infoColor = if (match.status.isLive()) {
         MaterialTheme.colorScheme.error
     } else {
         MaterialTheme.colorScheme.onSurface
     }
-    val scoreText = match.score?.let { "${it.home} - ${it.away}" } ?: "- : -"
+    val scoreText = if (match.homeScore != null && match.awayScore != null) {
+        "${match.homeScore} - ${match.awayScore}"
+    } else {
+        "- : -"
+    }
 
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         when {
-            match.status == MatchStatus.NOT_YET_PLAYED -> NotYetPlayedInfo(kickoff = match.kickoff, color = infoColor)
+            match.status == MatchUiStatus.NOT_YET_PLAYED -> NotYetPlayedInfo(kickoff = match.kickoff, color = infoColor)
 
             // Half-time carries no dot at all, live or otherwise - the game is paused,
             // not in progress, so a "live" indicator here would be misleading.
-            match.status == MatchStatus.HALF_TIME -> {
+            match.status == MatchUiStatus.HALF_TIME -> {
                 Text(text = scoreText, style = matchScoreText, color = infoColor)
                 Text(text = stringResource(R.string.match_info_half_time), style = matchStatusText, color = infoColor)
             }
 
-            match.status == MatchStatus.PENALTIES -> {
+            match.status == MatchUiStatus.PENALTIES -> {
                 Text(text = scoreText, style = matchScoreText, color = infoColor)
                 LiveStatusLine(text = stringResource(R.string.match_info_penalties), color = infoColor)
             }
 
-            match.status == MatchStatus.FIRST_HALF && match.minute != null -> {
+            match.status == MatchUiStatus.FIRST_HALF && match.minute != null -> {
                 Text(text = scoreText, style = matchScoreText, color = infoColor)
                 HalfStatusLine(firstHalfActive = true, minuteText = "${match.minute}'", color = infoColor)
             }
 
-            match.status == MatchStatus.SECOND_HALF && match.minute != null -> {
+            match.status == MatchUiStatus.SECOND_HALF && match.minute != null -> {
                 Text(text = scoreText, style = matchScoreText, color = infoColor)
                 HalfStatusLine(firstHalfActive = false, minuteText = "${match.minute}'", color = infoColor)
             }
 
             match.minute != null -> {
                 Text(text = scoreText, style = matchScoreText, color = infoColor)
-                val minuteText = if (match.status == MatchStatus.EXTRA_TIME) {
+                val minuteText = if (match.status == MatchUiStatus.EXTRA_TIME) {
                     "${stringResource(R.string.match_info_extra_time_marker)} ${match.minute}'"
                 } else {
                     "${match.minute}'"
