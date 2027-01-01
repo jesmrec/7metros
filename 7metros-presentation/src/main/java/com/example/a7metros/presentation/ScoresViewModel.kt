@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.a7metros.domain.GetCurrentJornadaMatchesUseCase
 import com.example.a7metros.domain.Match
+import com.example.a7metros.domain.MatchStatus
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -11,9 +12,32 @@ import kotlinx.coroutines.launch
 
 sealed interface ScoresUiState {
     data object Loading : ScoresUiState
-    data class Matches(val jornada: Int, val matches: List<Match>) : ScoresUiState
+    data class Matches(val jornada: Int, val matches: List<MatchUiModel>) : ScoresUiState
     data class Empty(val jornada: Int) : ScoresUiState
     data object Failure : ScoresUiState
+}
+
+private fun Match.toUiModel() = MatchUiModel(
+    homeTeamName = homeTeam.mediumName,
+    homeTeamLogoUrl = homeTeam.logoUrl,
+    awayTeamName = awayTeam.mediumName,
+    awayTeamLogoUrl = awayTeam.logoUrl,
+    homeScore = score?.home,
+    awayScore = score?.away,
+    status = status.toUiStatus(),
+    minute = minute,
+    kickoff = kickoff,
+)
+
+private fun MatchStatus.toUiStatus() = when (this) {
+    MatchStatus.NOT_YET_PLAYED -> MatchUiStatus.NOT_YET_PLAYED
+    MatchStatus.FIRST_HALF -> MatchUiStatus.FIRST_HALF
+    MatchStatus.HALF_TIME -> MatchUiStatus.HALF_TIME
+    MatchStatus.SECOND_HALF -> MatchUiStatus.SECOND_HALF
+    MatchStatus.EXTRA_TIME -> MatchUiStatus.EXTRA_TIME
+    MatchStatus.PENALTIES -> MatchUiStatus.PENALTIES
+    MatchStatus.IN_PROGRESS -> MatchUiStatus.IN_PROGRESS
+    MatchStatus.FINISHED -> MatchUiStatus.FINISHED
 }
 
 class ScoresViewModel(
@@ -66,7 +90,10 @@ class ScoresViewModel(
                     ScoresUiState.Empty(jornada = jornadaMatches.jornada)
                 } else {
                     preloadCrests(jornadaMatches.matches)
-                    ScoresUiState.Matches(jornada = jornadaMatches.jornada, matches = jornadaMatches.matches)
+                    ScoresUiState.Matches(
+                        jornada = jornadaMatches.jornada,
+                        matches = jornadaMatches.matches.map { it.toUiModel() },
+                    )
                 }
             },
             // Leaves viewedJornada untouched on failure, e.g. navigating past the last

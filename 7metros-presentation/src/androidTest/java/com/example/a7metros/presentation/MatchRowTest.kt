@@ -4,10 +4,6 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import com.example.a7metros.domain.Match
-import com.example.a7metros.domain.MatchStatus
-import com.example.a7metros.domain.Score
-import com.example.a7metros.domain.Team
 import com.example.a7metros.presentation.theme._7metrosTheme
 import org.junit.Rule
 import org.junit.Test
@@ -24,10 +20,30 @@ class MatchRowTest {
     @get:Rule
     val composeTestRule = createComposeRule()
 
-    private val homeTeam = Team(fullName = "FC Barcelona", mediumName = "Barça")
-    private val awayTeam = Team(fullName = "CD Bidasoa Irun", mediumName = "Bidasoa")
+    private val homeTeamName = "Barça"
+    private val awayTeamName = "Bidasoa"
 
-    private fun renderMatch(match: Match) {
+    private fun testMatch(
+        status: MatchUiStatus,
+        homeTeamLogoUrl: String? = null,
+        awayTeamLogoUrl: String? = null,
+        homeScore: Int? = null,
+        awayScore: Int? = null,
+        minute: Int? = null,
+        kickoff: LocalDateTime? = null,
+    ) = MatchUiModel(
+        homeTeamName = homeTeamName,
+        homeTeamLogoUrl = homeTeamLogoUrl,
+        awayTeamName = awayTeamName,
+        awayTeamLogoUrl = awayTeamLogoUrl,
+        homeScore = homeScore,
+        awayScore = awayScore,
+        status = status,
+        minute = minute,
+        kickoff = kickoff,
+    )
+
+    private fun renderMatch(match: MatchUiModel) {
         composeTestRule.setContent {
             _7metrosTheme {
                 MatchRow(match)
@@ -37,14 +53,7 @@ class MatchRowTest {
 
     @Test
     fun finishedMatch_showsItsScore() {
-        renderMatch(
-            Match(
-                homeTeam = homeTeam,
-                awayTeam = awayTeam,
-                score = Score(home = 22, away = 20),
-                status = MatchStatus.FINISHED,
-            ),
-        )
+        renderMatch(testMatch(status = MatchUiStatus.FINISHED, homeScore = 22, awayScore = 20))
 
         composeTestRule.onNodeWithText("22 - 20", substring = true).assertIsDisplayed()
     }
@@ -52,11 +61,12 @@ class MatchRowTest {
     @Test
     fun matchWithTeamCrests_rendersWithoutError() {
         renderMatch(
-            Match(
-                homeTeam = homeTeam.copy(logoUrl = "https://example.com/barca.svg"),
-                awayTeam = awayTeam.copy(logoUrl = "https://example.com/bidasoa.svg"),
-                score = Score(home = 22, away = 20),
-                status = MatchStatus.FINISHED,
+            testMatch(
+                status = MatchUiStatus.FINISHED,
+                homeTeamLogoUrl = "https://example.com/barca.svg",
+                awayTeamLogoUrl = "https://example.com/bidasoa.svg",
+                homeScore = 22,
+                awayScore = 20,
             ),
         )
 
@@ -66,14 +76,7 @@ class MatchRowTest {
 
     @Test
     fun matchWithoutTeamCrests_rendersWithoutError() {
-        renderMatch(
-            Match(
-                homeTeam = homeTeam.copy(logoUrl = null),
-                awayTeam = awayTeam.copy(logoUrl = null),
-                score = Score(home = 22, away = 20),
-                status = MatchStatus.FINISHED,
-            ),
-        )
+        renderMatch(testMatch(status = MatchUiStatus.FINISHED, homeScore = 22, awayScore = 20))
 
         composeTestRule.onNodeWithText("Barça", substring = true).assertIsDisplayed()
         composeTestRule.onNodeWithText("Bidasoa", substring = true).assertIsDisplayed()
@@ -82,15 +85,7 @@ class MatchRowTest {
     @Test
     fun notYetPlayedMatch_notToday_showsDateAndTime() {
         val kickoff = LocalDate.now().plusDays(10).atTime(20, 0)
-        renderMatch(
-            Match(
-                homeTeam = homeTeam,
-                awayTeam = awayTeam,
-                score = null,
-                status = MatchStatus.NOT_YET_PLAYED,
-                kickoff = kickoff,
-            ),
-        )
+        renderMatch(testMatch(status = MatchUiStatus.NOT_YET_PLAYED, kickoff = kickoff))
 
         composeTestRule.onNodeWithText(TEST_DATE_FORMAT.format(kickoff)).assertIsDisplayed()
         composeTestRule.onNodeWithText(TEST_TIME_FORMAT.format(kickoff)).assertIsDisplayed()
@@ -99,15 +94,7 @@ class MatchRowTest {
     @Test
     fun notYetPlayedMatch_today_showsHoyAndTime() {
         val kickoff: LocalDateTime = LocalDate.now().atTime(20, 0)
-        renderMatch(
-            Match(
-                homeTeam = homeTeam,
-                awayTeam = awayTeam,
-                score = null,
-                status = MatchStatus.NOT_YET_PLAYED,
-                kickoff = kickoff,
-            ),
-        )
+        renderMatch(testMatch(status = MatchUiStatus.NOT_YET_PLAYED, kickoff = kickoff))
 
         composeTestRule.onNodeWithText("Hoy").assertIsDisplayed()
         composeTestRule.onNodeWithText(TEST_TIME_FORMAT.format(kickoff)).assertIsDisplayed()
@@ -116,13 +103,7 @@ class MatchRowTest {
     @Test
     fun firstHalfMatch_showsScoreMinuteAndFirstHalfIndicator() {
         renderMatch(
-            Match(
-                homeTeam = homeTeam,
-                awayTeam = awayTeam,
-                score = Score(home = 22, away = 20),
-                status = MatchStatus.FIRST_HALF,
-                minute = 35,
-            ),
+            testMatch(status = MatchUiStatus.FIRST_HALF, homeScore = 22, awayScore = 20, minute = 35),
         )
 
         composeTestRule.onNodeWithText("22 - 20", substring = true).assertIsDisplayed()
@@ -133,13 +114,7 @@ class MatchRowTest {
     @Test
     fun secondHalfMatch_showsScoreMinuteAndSecondHalfIndicator() {
         renderMatch(
-            Match(
-                homeTeam = homeTeam,
-                awayTeam = awayTeam,
-                score = Score(home = 22, away = 20),
-                status = MatchStatus.SECOND_HALF,
-                minute = 12,
-            ),
+            testMatch(status = MatchUiStatus.SECOND_HALF, homeScore = 22, awayScore = 20, minute = 12),
         )
 
         composeTestRule.onNodeWithText("22 - 20", substring = true).assertIsDisplayed()
@@ -150,13 +125,7 @@ class MatchRowTest {
     @Test
     fun liveMatchInExtraTime_showsMinuteMarkedAsExtraTime() {
         renderMatch(
-            Match(
-                homeTeam = homeTeam,
-                awayTeam = awayTeam,
-                score = Score(home = 22, away = 20),
-                status = MatchStatus.EXTRA_TIME,
-                minute = 35,
-            ),
+            testMatch(status = MatchUiStatus.EXTRA_TIME, homeScore = 22, awayScore = 20, minute = 35),
         )
 
         composeTestRule.onNodeWithText("22 - 20", substring = true).assertIsDisplayed()
@@ -165,14 +134,7 @@ class MatchRowTest {
 
     @Test
     fun halfTimeMatch_showsHalfTimeLabel() {
-        renderMatch(
-            Match(
-                homeTeam = homeTeam,
-                awayTeam = awayTeam,
-                score = Score(home = 22, away = 20),
-                status = MatchStatus.HALF_TIME,
-            ),
-        )
+        renderMatch(testMatch(status = MatchUiStatus.HALF_TIME, homeScore = 22, awayScore = 20))
 
         composeTestRule.onNodeWithText("22 - 20", substring = true).assertIsDisplayed()
         composeTestRule.onNodeWithText("Descanso").assertIsDisplayed()
@@ -182,14 +144,7 @@ class MatchRowTest {
 
     @Test
     fun penaltyShootoutMatch_showsPenaltiesLabel() {
-        renderMatch(
-            Match(
-                homeTeam = homeTeam,
-                awayTeam = awayTeam,
-                score = Score(home = 22, away = 22),
-                status = MatchStatus.PENALTIES,
-            ),
-        )
+        renderMatch(testMatch(status = MatchUiStatus.PENALTIES, homeScore = 22, awayScore = 22))
 
         composeTestRule.onNodeWithText("22 - 22", substring = true).assertIsDisplayed()
         composeTestRule.onNodeWithText("Penaltis").assertIsDisplayed()
@@ -202,13 +157,7 @@ class MatchRowTest {
     @Test
     fun liveMatchInUnrecognizedPhaseWithMinute_showsScoreAndPlainMinute() {
         renderMatch(
-            Match(
-                homeTeam = homeTeam,
-                awayTeam = awayTeam,
-                score = Score(home = 22, away = 20),
-                status = MatchStatus.IN_PROGRESS,
-                minute = 61,
-            ),
+            testMatch(status = MatchUiStatus.IN_PROGRESS, homeScore = 22, awayScore = 20, minute = 61),
         )
 
         composeTestRule.onNodeWithText("22 - 20", substring = true).assertIsDisplayed()
@@ -217,14 +166,7 @@ class MatchRowTest {
 
     @Test
     fun liveMatchWithNoMinute_showsOnlyScore() {
-        renderMatch(
-            Match(
-                homeTeam = homeTeam,
-                awayTeam = awayTeam,
-                score = Score(home = 22, away = 20),
-                status = MatchStatus.IN_PROGRESS,
-            ),
-        )
+        renderMatch(testMatch(status = MatchUiStatus.IN_PROGRESS, homeScore = 22, awayScore = 20))
 
         composeTestRule.onNodeWithText("22 - 20", substring = true).assertIsDisplayed()
     }
