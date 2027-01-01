@@ -2,6 +2,7 @@ package com.example.a7metros.presentation
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import com.example.a7metros.domain.Match
 import com.example.a7metros.domain.MatchStatus
@@ -34,6 +35,13 @@ class ScoresContentTest {
         renderContent(ScoresUiState.Loading)
 
         composeTestRule.onNodeWithText("Cargando resultados…").assertIsDisplayed()
+    }
+
+    @Test
+    fun loadingState_showsLogo() {
+        renderContent(ScoresUiState.Loading)
+
+        composeTestRule.onNodeWithTag("loading_logo").assertIsDisplayed()
     }
 
     @Test
@@ -73,6 +81,13 @@ class ScoresContentTest {
 
         composeTestRule.onNodeWithText("Jornada 5").assertIsDisplayed()
         composeTestRule.onNodeWithText("No hay partidos disponibles").assertIsDisplayed()
+    }
+
+    @Test
+    fun emptyState_showsLogo() {
+        renderContent(ScoresUiState.Empty(jornada = 5))
+
+        composeTestRule.onNodeWithTag("empty_logo").assertIsDisplayed()
     }
 
     @Test

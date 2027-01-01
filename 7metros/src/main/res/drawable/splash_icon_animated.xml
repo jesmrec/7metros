@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plays once on cold start via windowSplashScreenAnimatedIcon: tosses
+     splash_icon.xml's "ball_group" in from outside the goal mouth, bouncing
+     into its authored (resting) position with a settling spin, so a
+     skipped/cut-short animation still ends on splash_icon.xml's complete,
+     legible static image. Needs the group's android:pivotX/pivotY (set on
+     splash_icon.xml's "ball_group") so rotation turns around the ball's own
+     centre rather than the viewport origin. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:drawable="@drawable/splash_icon">
+    <target android:name="ball_group">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:propertyName="translateX"
+                    android:valueFrom="90"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:duration="@integer/splash_animation_duration_ms"
+                    android:interpolator="@android:interpolator/overshoot" />
+                <objectAnimator
+                    android:propertyName="translateY"
+                    android:valueFrom="75"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:duration="@integer/splash_animation_duration_ms"
+                    android:interpolator="@android:interpolator/overshoot" />
+                <objectAnimator
+                    android:propertyName="rotation"
+                    android:valueFrom="30"
+                    android:valueTo="0"
+                    android:valueType="floatType"
+                    android:duration="@integer/splash_animation_duration_ms"
+                    android:interpolator="@android:interpolator/decelerate_cubic" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

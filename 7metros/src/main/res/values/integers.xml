@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Single source for splash_icon_animated.xml's ball-into-goal
+         animation duration; MainActivity reads the same value to hold the
+         splash screen open until the animation has had time to finish,
+         regardless of how quickly app content becomes ready. -->
+    <integer name="splash_animation_duration_ms">850</integer>
+</resources>

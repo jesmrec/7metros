@@ -18,6 +18,7 @@ sealed interface ScoresUiState {
 
 class ScoresViewModel(
     private val getCurrentJornadaMatches: GetCurrentJornadaMatchesUseCase,
+    private val crestPreloader: CrestPreloader,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<ScoresUiState>(ScoresUiState.Loading)
@@ -64,6 +65,7 @@ class ScoresViewModel(
                 if (jornadaMatches.matches.isEmpty()) {
                     ScoresUiState.Empty(jornada = jornadaMatches.jornada)
                 } else {
+                    preloadCrests(jornadaMatches.matches)
                     ScoresUiState.Matches(jornada = jornadaMatches.jornada, matches = jornadaMatches.matches)
                 }
             },
@@ -71,5 +73,12 @@ class ScoresViewModel(
             // played jornada, so the user can navigate back without losing their place.
             onFailure = { ScoresUiState.Failure },
         )
+    }
+
+    // Runs before the state switches to Matches, so the Loading screen stays up until
+    // every crest is cached (or its own timeout gives up) - see CrestPreloader.
+    private suspend fun preloadCrests(matches: List<Match>) {
+        val logoUrls = matches.flatMap { listOfNotNull(it.homeTeam.logoUrl, it.awayTeam.logoUrl) }
+        crestPreloader.preload(logoUrls)
     }
 }
