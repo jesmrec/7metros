@@ -41,6 +41,7 @@ type of information (scores, standings, etc.), not tied to a single provider.
 | `7metros-data` | kotlin jvm | `domain`, `datasource` | Repository implementations; picks or merges sources |
 | `7metros-datasource` | kotlin jvm | `network` | One scraper per provider behind a common data-source abstraction |
 | `7metros-network` | kotlin jvm | — | HTTP client and raw fetching |
+| `7metros-architecture-test` | kotlin jvm | — | Konsist architecture-conformance tests |
 
 - Dependencies only point inward, with `domain` at the center and no
   dependencies of its own:
@@ -52,9 +53,10 @@ type of information (scores, standings, etc.), not tied to a single provider.
 - Plugin rule: `7metros` and `7metros-presentation` use the Android plugins
   (`com.android.application` / `com.android.library`) because they need the
   Android framework or Compose UI. `7metros-domain`, `7metros-data`,
-  `7metros-datasource` and `7metros-network` use the plain
-  `org.jetbrains.kotlin.jvm` plugin instead — they don't need Android APIs,
-  build faster, and run their unit tests directly on the JVM. Switch a module
+  `7metros-datasource`, `7metros-network` and `7metros-architecture-test`
+  use the plain `org.jetbrains.kotlin.jvm` plugin instead — they don't need
+  Android APIs, build faster, and run their unit tests directly on the JVM.
+  Switch a module
   to the Android library plugin only if it genuinely needs Android (e.g.
   on-device caching).
 - Dependency injection: [Koin](https://insert-koin.io/) (classic Kotlin DSL,
@@ -94,6 +96,27 @@ type of information (scores, standings, etc.), not tied to a single provider.
   `3.5.0`+ pulls in a Kotlin Multiplatform Compose dependency that needs a
   newer `kotlin-stdlib` than this project's Kotlin `2.2.10` compiler can
   read.
+
+### Architecture tests
+
+- `7metros-architecture-test` (`kotlin.jvm` plugin, no module dependencies —
+  it reads every other module's Kotlin source straight from disk via
+  [Konsist](https://docs.konsist.lemonappdev.com/)'s `scopeFromModule`/
+  `scopeFromProduction`) holds plain JUnit4 tests that check what the
+  Gradle module graph and plugin choice (above) do *not* already guarantee
+  for free.
+- The module graph/plugin choice alone already block cross-module leakage
+  at compile time (e.g. `7metros-domain` can't import Android APIs — it
+  doesn't depend on them). What they can't see is *intra-module* layering:
+  code that compiles fine but still violates the project's conventions
+  within a single module. The Konsist tests cover that gap: only
+  `*ViewModel` classes in `7metros-presentation` may import domain
+  use-case/repository types (`@Composable` functions must not), and
+  `org.jsoup.*`/`okhttp3.*` imports stay confined to
+  `7metros-datasource`/`7metros-network` respectively.
+- Run via `./gradlew test` like any other unit test — no separate CI step;
+  the existing `unit-tests.yml` workflow and the root `subprojects {}`
+  detekt block already cover this module like every other.
 
 ## Testing strategy
 

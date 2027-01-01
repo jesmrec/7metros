@@ -45,10 +45,13 @@ runner (JUnit4/5, Kotest) rather than requiring its own. Chosen over:
   functions, `@Composable`, extension functions).
 
 ### Module shape: dedicated `7metros-architecture-test`, no module dependencies
-Per Konsist's docs, `Konsist.scopeFromProject()` (and `scopeFromModule`)
-scan each Gradle module's `src` directory on disk directly — they don't need
-the calling module to declare a `project(...)` dependency on what they scan.
-So `7metros-architecture-test` only needs:
+Per Konsist's docs, `Konsist.scopeFromModule`/`scopeFromModules`/
+`scopeFromProduction` (given a Gradle module name, e.g. `"7metros-domain"` —
+no leading `:`, despite Konsist's own docs suggesting otherwise; confirmed
+empirically against this project's flat module layout) scan that module's
+`src` directory on disk directly — they don't need the calling module to
+declare a `project(...)` dependency on what they scan. So
+`7metros-architecture-test` only needs:
 - `kotlin.jvm` plugin (matches every other non-Android module's convention)
 - `testImplementation` on Konsist and JUnit4 (JUnit4 to match the rest of
   the project rather than introducing JUnit5 for this one module)
@@ -99,12 +102,14 @@ automatically. No new workflow file is needed.
   `0.18.0` also shipped a crash needing a same-week `0.18.1` hotfix, and the
   project is only now cutting `1.0.0-alpha` builds — reinforces bumping
   deliberately rather than automatically.
-- **False negative if a scraping-library import is aliased or fully
-  qualified without an import statement** (e.g. `org.jsoup.Jsoup` used
-  inline) → acceptable for the initial rule set; Kotlin style in this
-  codebase already favors imports, and tightening the check (e.g. also
-  scanning fully-qualified references) is easy to add later if it's ever
-  seen in review.
+- **False negative if a scraping-library type is referenced fully
+  qualified, with no import statement at all** (e.g. `org.jsoup.Jsoup`
+  used inline) — the check reads each import's fully-qualified name, so an
+  *aliased* import (`import org.jsoup.Jsoup as Doc`) is still caught; only
+  an import statement's total absence evades it → acceptable for the
+  initial rule set; Kotlin style in this codebase already favors imports,
+  and tightening the check (e.g. also scanning fully-qualified references)
+  is easy to add later if it's ever seen in review.
 - **New module adds a small amount of build time** → mitigated by it having
   zero production dependencies and no Android/Compose classpath, so it's
   cheap to compile and run.

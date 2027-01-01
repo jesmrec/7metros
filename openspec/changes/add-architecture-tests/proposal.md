@@ -18,10 +18,11 @@ and fails CI the same way detekt already does.
 ## What Changes
 
 - Add a new `7metros-architecture-test` Gradle module (`kotlin.jvm` plugin)
-  containing Konsist-based architecture tests. Konsist's `scopeFromProject()`
-  scans Kotlin source files directly from each module's `src` directory on
-  disk, so this module needs only the Konsist test dependency itself — no
-  `project(...)` dependency on the other six modules.
+  containing Konsist-based architecture tests. Konsist's `scopeFromModule`/
+  `scopeFromModules`/`scopeFromProduction` scan Kotlin source files directly
+  from each named module's `src` directory on disk, so this module needs
+  only the Konsist test dependency itself — no `project(...)` dependency on
+  the other six modules.
 - Add Konsist's version/library coordinates to `gradle/libs.versions.toml`.
 - Register the new module in `settings.gradle.kts`.
 - Write an initial architecture-conformance rule set as plain JUnit4 tests
@@ -64,6 +65,13 @@ conformance capability alongside them._
   tests as part of `./gradlew test`; `detekt.yml` now also lints the new
   module.
 - **Docs**: `CLAUDE.md` module table and a new "Architecture tests" section.
-- **No production code is touched** unless the initial rule set surfaces an
-  existing violation, in which case fixing it is in scope for this change
-  (TBD once the tests are written and run against the current codebase).
+- **Production code touched**: the initial rule set did surface one
+  existing violation — `7metros-presentation`'s `MatchRow.kt` imported
+  `domain.Match`/`domain.MatchStatus` directly from its `@Composable`
+  functions. Fixed by adding a presentation-layer `MatchUiModel`/
+  `MatchUiStatus` (new file `MatchUiModel.kt`), mapped from domain types in
+  `ScoresViewModel`, and re-typing `MatchRow.kt` to use it instead —
+  scoped to `7metros-presentation`; no other module's production code
+  changed. Its `androidTest` fixtures (`MatchRowTest.kt`,
+  `ScoresContentTest.kt`) were updated to construct `MatchUiModel` directly
+  instead of domain types.

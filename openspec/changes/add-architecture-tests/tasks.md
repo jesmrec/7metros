@@ -35,15 +35,15 @@ All of these are unit-style JVM tests (the new module uses the
 
 ## 3. CI integration and documentation
 
-- [ ] 3.1 Run `./gradlew test` from the repo root and confirm the new
+- [x] 3.1 Run `./gradlew test` from the repo root and confirm the new
       module's architecture tests execute alongside the rest (same task
       already run by `.github/workflows/unit-tests.yml` — no new workflow
       file). Verify by inspecting the task's test report for the new
       module.
-- [ ] 3.2 Run `./gradlew detekt` and confirm the new module is linted with
+- [x] 3.2 Run `./gradlew detekt` and confirm the new module is linted with
       zero findings, same as every other module (root `subprojects {}`
       block). Verify by a clean `detekt` run.
-- [ ] 3.3 Update `CLAUDE.md`: add `7metros-architecture-test` to the module
+- [x] 3.3 Update `CLAUDE.md`: add `7metros-architecture-test` to the module
       table (plugin: `kotlin.jvm`; depends on: none; responsibility:
       Konsist architecture-conformance tests) and add a short
       "Architecture tests" note distinguishing what's enforced for free by
